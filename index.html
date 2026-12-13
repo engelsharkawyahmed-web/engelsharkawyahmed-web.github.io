@@ -15,12 +15,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmed Elsayed Elsharkawy","jobTitle":"Mechatronics engineer","alumniOf":"Universiti Teknologi Malaysia","knowsAbout":["PLC programming","HMI design","PID control","MATLAB/Simulink","Floating photovoltaic systems"],"sameAs":["https://www.linkedin.com/in/ahmedelsayedelsharkawy/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* layout idea: full-bleed marine hero with a pointer-reactive canvas under the headline, a floating glass nav, a sticky-text project spread, then an editorial ledger; single theme by choice */
 :root{
   --deep:#06202B; --sea:#0B3C4C; --foam:#EEF4F2; --ink:#0B2430; --mute:#4F6670; --rule:#C9D8D6; --sun:#FFB41F; --teal:#0A7A86;
-  --display:"Syne","Segoe UI",system-ui,sans-serif; --body:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  --display:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif; --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -51,12 +51,12 @@ a{color:var(--teal)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
 .hero .wrap{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;justify-content:space-between;padding-top:128px;padding-bottom:28px;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
-.hero h1{font-weight:800;font-size:min(124px,calc((100vw - 48px)/9.2));line-height:.9;letter-spacing:-.04em;margin-bottom:28px}
+.hero h1{font-weight:700;font-size:min(92px,calc((100vw - 48px)/6.8));line-height:1;letter-spacing:-.035em;margin-bottom:24px}
 .hero h1 span{display:block}
 .avail{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:500;color:#D5E5E7;margin-bottom:22px}
 .avail i{width:9px;height:9px;border-radius:50%;background:#3DDC97;box-shadow:0 0 0 0 rgba(61,220,151,.6);animation:ping 2.4s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,220,151,0)}100%{box-shadow:0 0 0 0 rgba(61,220,151,0)}}
-.hero .lede{font-size:20px;line-height:1.55;max-width:27em;color:#D5E5E7}
+.hero .lede{font-size:19px;line-height:1.6;max-width:27em;color:#D5E5E7}
 .hero .lede b{color:#fff;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{font:600 16px var(--body);padding:13px 22px;border-radius:999px;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);color:#fff;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,border-color .2s}
@@ -74,7 +74,7 @@ a{color:var(--teal)}
 
 /* sections */
 .sec{padding:120px 0 0}
-.sec h2{font-size:clamp(36px,5.4vw,68px);font-weight:700;margin-bottom:14px}
+.sec h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;margin-bottom:14px}
 .sec .sub{max-width:36em;color:var(--mute);margin-bottom:56px}
 
 /* about */
@@ -93,7 +93,7 @@ a{color:var(--teal)}
 /* final year project */
 .fyp{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:64px;align-items:start}
 .fyp .txt{position:sticky;top:110px}
-.fyp h3{font-size:clamp(30px,3.8vw,48px);font-weight:700;margin-bottom:18px}
+.fyp h3{font-size:clamp(26px,3.2vw,40px);font-weight:700;margin-bottom:18px}
 .status{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--teal);margin-bottom:18px}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sun)}
 .fyp p{max-width:34em}
@@ -127,7 +127,7 @@ a{color:var(--teal)}
 .rows{margin-top:104px;border-top:1.5px solid var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:40px;padding:40px 16px;margin:0 -16px;border-bottom:1px solid var(--rule);align-items:start;border-radius:6px;transition:background .25s}
 .row:hover{background:rgba(255,255,255,.7)}
-.row h3{font-size:clamp(28px,3.6vw,46px);font-weight:700;transition:transform .25s}
+.row h3{font-size:clamp(24px,3vw,38px);font-weight:700;transition:transform .25s}
 .row:hover h3{transform:translateX(8px)}
 .row .when{color:var(--mute);font-size:15px;margin-top:10px}
 .award{display:inline-block;margin-top:14px;font-size:13.5px;font-weight:600;background:var(--sun);color:#1A1200;padding:4px 12px;border-radius:999px}
@@ -163,7 +163,7 @@ a{color:var(--teal)}
 /* contact */
 .contact{margin-top:136px;background:var(--deep);color:#fff;padding:104px 0}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:end}
-.contact h2{font-size:clamp(38px,6vw,84px);font-weight:800;letter-spacing:-.035em}
+.contact h2{font-size:clamp(32px,4.8vw,62px);font-weight:700;letter-spacing:-.03em}
 .contact p{color:#C3D6D9;max-width:30em;margin-top:22px}
 .box{display:grid;gap:12px}
 .box .btn{justify-content:space-between;width:100%}
@@ -430,18 +430,18 @@ a{color:var(--teal)}
     var target=control?th*.05:th;
     pa+=(target-pa)*(reduce?1:.14);
     ctx.clearRect(0,0,W,H);
-    var wl=wide?H*.72:H*.8,cx=wide?W*.7:W*.5,hw=wide?Math.min(W*.14,170):Math.min(W*.26,120),hh=24;
+    var wl=wide?H*.74:H*.82,cx=wide?W*.76:W*.5,hw=wide?Math.min(W*.1,140):Math.min(W*.24,110),hh=24;
     var g=ctx.createLinearGradient(0,wl-30,0,H);g.addColorStop(0,'#0F5566');g.addColorStop(1,'#06202B');
     wave(wl+4,7,52,1.3,t);ctx.fillStyle=g;ctx.fill();
     var bob=reduce?0:Math.sin(t*1.7)*3;
     ctx.save();ctx.translate(cx,wl+bob);ctx.rotate(th);
     ctx.fillStyle='#D9E6E8';ctx.beginPath();ctx.moveTo(-hw,-hh*.4);ctx.lineTo(hw,-hh*.4);ctx.lineTo(hw-18,hh);ctx.lineTo(-hw+18,hh);ctx.closePath();ctx.fill();
     ctx.fillStyle='#9FB9BE';ctx.fillRect(-hw,-hh*.4,2*hw,6);
-    var post=wide?Math.min(H*.2,110):70;
+    var post=wide?Math.min(H*.17,96):64;
     ctx.strokeStyle='#E8F1F2';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-hh*.4);ctx.lineTo(0,-hh*.4-post);ctx.stroke();
     var d=hh*.4+post,px=cx+Math.sin(th)*d,py=wl+bob-Math.cos(th)*d;
     ctx.restore();
-    var pl=wide?Math.min(W*.2,260):Math.min(W*.4,190);
+    var pl=wide?Math.min(W*.15,210):Math.min(W*.38,170);
     ctx.save();ctx.strokeStyle='rgba(255,180,31,.75)';ctx.setLineDash([6,6]);ctx.lineWidth=1.5;
     ctx.beginPath();ctx.moveTo(px-pl*1.3,py);ctx.lineTo(px+pl*1.3,py);ctx.stroke();ctx.restore();
     ctx.save();ctx.translate(px,py);ctx.rotate(pa);
