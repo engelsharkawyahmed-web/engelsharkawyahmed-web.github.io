@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Ahmed Elsharkawy</title>
+<meta name="description" content="Projects by Ahmed Elsharkawy: a PLC-based floating PV stabiliser, the Hydro-Scout flood robot and a greenhouse irrigation PLC.">
+<meta name="theme-color" content="#062540">
+<link rel="canonical" href="https://engelsharkawyahmed-web.github.io/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://engelsharkawyahmed-web.github.io/projects.html">
+<meta property="og:title" content="Projects · Ahmed Elsharkawy">
+<meta property="og:description" content="Projects by Ahmed Elsharkawy: a PLC-based floating PV stabiliser, the Hydro-Scout flood robot and a greenhouse irrigation PLC.">
+<meta property="og:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmed Elsharkawy, PLC, HMI and control engineer, with three key results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062540'/%3E%3Cpath d='M12 40q10-12 20 0t20 0' fill='none' stroke='%23F0A315' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 24h32' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" id="bar"></div>
+<header class="nav">
+  <a class="mark" href="index.html">Ahmed Elsharkawy</a>
+  <nav aria-label="Pages" id="menu"><ul>
+    <li><a href="projects.html" aria-current="page">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="volunteering.html">Volunteering</a></li>
+    <li><a href="about.html">About</a></li>
+    <li class="m-only"><a href="#contact">Contact</a></li>
+  </ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="hire" href="#contact">Get in touch</a>
+</header>
+<main id="main">
+<header class="cs-hero">
+  <div class="wrap">
+    <p class="status"><i class="led" aria-hidden="true"></i>Projects</p>
+    <h1>What I built, with the numbers.</h1>
+    <p class="sum">Each project follows the same order: the problem, what I built, the result and the tools.</p>
+  </div>
+</header>
+<section class="sec" id="all" style="padding-top:72px">
+  <div class="wrap">
+    <article class="feat rv">
+      <div class="media">
+        <img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 55vw" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the digital twin">
+        <span class="badge"><i class="led" aria-hidden="true"></i>Live soft PLC</span>
+      </div>
+      <div class="body">
+        <p class="status"><i class="led" aria-hidden="true"></i>Final year project · Submission pending</p>
+        <h3>A PLC that keeps floating solar panels level</h3>
+        <p class="sum">I connected a Simulink digital twin of the waves, raft, gearboxes, servo drives and sensor to a CODESYS soft PLC over secure OPC UA, and commissioned the controller before any hardware exists.</p>
+        <dl class="res">
+          <div><dt>Panel tilt</dt><dd class="v">−75%</dd><dd class="n">RMS, real PLC in the loop</dd></div>
+          <div><dt>Drive energy</dt><dd class="v">−49%</dd><dd class="n">Operating modes vs always on</dd></div>
+          <div><dt>Storm hold</dt><dd class="v">0.11°</dd><dd class="n">Instead of 16.94° in STOW mode</dd></div>
+          <div><dt>Robustness</dt><dd class="v">100/100</dd><dd class="n">Monte Carlo cases stayed stable</dd></div>
+        </dl>
+        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-mathworks"/></svg>Simulink</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-python"/></svg>Python</span></div>
+        <div class="links">
+          <a class="btn ink" href="fyp.html">Read the case study</a>
+          <a class="btn dark" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo</a>
+        </div>
+        <p class="honest">All results come from simulation and a soft PLC. No hardware was built.</p>
+      </div>
+    </article>
+    <div class="grid3">
+      <a class="pc rv" href="hydro.html"><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>Designed for Bomba Malaysia's flood rescue teams, for RM 383.56. Tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
+      <div class="pc rv"><span class="k">Course project</span><h3>Greenhouse irrigation PLC</h3><span class="m">CODESYS</span><p>Ladder logic with soil-moisture monitoring, TON timer sequencing and pump-protection interlocks, with a SCADA-ready layout. Tested in simulation.</p></div>
+      <a class="pc rv" href="experience.html"><span class="k">Industrial training · 2026</span><h3>PLC and HMI for factory equipment</h3><span class="m">13 weeks</span><p>R&amp;D control team at ABW Technologies, Penang.</p><span class="go">See the experience →</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="k-mono" style="color:var(--soft)">Contact</p>
+      <h2 style="margin-top:12px">Open to automation and control roles from March 2027.</h2>
+      <p>Full-time, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Roles in automation, control, PLC, mechatronics and renewable energy. Recommendation letters are available on request.</p>
+    </div>
+    <div class="box">
+      <a class="btn solid" data-mail href="#contact"><span>Email me</span><span aria-hidden="true">→</span></a>
+      <button class="btn" id="copy" type="button"><span>Copy email address</span><span aria-hidden="true">+</span></button>
+      <span class="addr" id="addr"></span>
+      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download><span>Download CV (PDF)</span><span aria-hidden="true">↓</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/"><span>LinkedIn profile</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<footer class="foot"><div class="wrap">
+  <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

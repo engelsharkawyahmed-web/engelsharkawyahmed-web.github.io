@@ -27,19 +27,21 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar" id="bar"></div>
 <header class="nav">
-  <a class="mark" href="index.html#top">Ahmed Elsharkawy</a>
-  <nav aria-label="Sections"><ul>
-    <li><a href="index.html#work">Work</a></li>
-    <li><a href="index.html#experience">Experience</a></li>
-    <li><a href="index.html#skills">Skills</a></li>
-    <li><a href="index.html#about">About</a></li>
+  <a class="mark" href="index.html">Ahmed Elsharkawy</a>
+  <nav aria-label="Pages" id="menu"><ul>
+    <li><a href="projects.html" aria-current="page">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="volunteering.html">Volunteering</a></li>
+    <li><a href="about.html">About</a></li>
+    <li class="m-only"><a href="#contact">Contact</a></li>
   </ul></nav>
-  <a class="hire" href="index.html#contact">Get in touch</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="hire" href="#contact">Get in touch</a>
 </header>
 <main id="main">
 <header class="cs-hero">
   <div class="wrap">
-    <a class="back" href="index.html#work">← All work</a>
+    <a class="back" href="projects.html">← All projects</a>
     <p class="status"><i class="led" aria-hidden="true"></i>Final year project · UTM 2026 · Submission pending</p>
     <h1>Virtual commissioning of a PLC that keeps floating solar panels level</h1>
     <p class="sum">Floating solar panels tilt with the waves, which changes the light on the modules and loads the structure. I asked whether an industrial PLC can hold such a panel level with a two-axis gimbal, and answered it before any hardware exists, by commissioning the controller against a Simulink digital twin.</p>
@@ -47,13 +49,13 @@
       <a class="btn solid" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo video</a>
       <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
     </div>
-    <div class="cs-meta"><span>CODESYS V3.5</span><span>IEC 61131-3</span><span>MATLAB/Simulink</span><span>OPC UA</span><span>Python</span><span>WebVisu HMI</span></div>
+    <div class="cs-meta"><span>CODESYS V3.5</span><span>IEC 61131-3</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-mathworks"/></svg>MATLAB/Simulink</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-python"/></svg>Python</span><span>WebVisu HMI</span></div>
   </div>
 </header>
 <section class="readouts" aria-label="Key results"><div class="wrap"><div class="ro"><span class="lbl">Panel tilt</span><span class="val">75<small>% less</small></span><p>RMS, with the real soft PLC in the loop</p></div><div class="ro"><span class="lbl">Drive energy</span><span class="val">49<small>% less</small></span><p>Operating modes against always stabilising</p></div><div class="ro"><span class="lbl">Storm hold</span><span class="val">0.11<small>°</small></span><p>Joint angle in STOW, instead of 16.94°</p></div><div class="ro"><span class="lbl">Robustness</span><span class="val">100<small>/100</small></span><p>Monte Carlo cases with ±30% parameters stayed stable</p></div></div></section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">01 · The problem</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">01 · The problem</p></div>
     <h2 class="rv">Waves tilt the panels.</h2>
     
     <div class="cs-two">
@@ -67,7 +69,7 @@
 </section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">02 · The system</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">02 · The system</p></div>
     <h2 class="rv">A digital twin and a real PLC, in one loop.</h2>
     <p class="intro-p">The twin models the waves, the raft, the joints, the gearboxes, the servo drives and the sensor. The PLC runs the controller, the operating modes, the safety logic and the operator screens, exactly as it would on site.</p>
     <figure class="cs-fig rv"><img src="img/w/fyp2-architecture-1400.webp" srcset="img/w/fyp2-architecture-800.webp 800w, img/w/fyp2-architecture-1400.webp 1389w" sizes="(max-width: 1200px) 100vw, 1150px" width="1389" height="844" loading="lazy" decoding="async" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI"><figcaption>The Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA. The PLC runs a 10 ms cyclic task.</figcaption></figure>
@@ -75,14 +77,14 @@
 </section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">03 · What I built</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">03 · What I built</p></div>
     <h2 class="rv">Four parts, built and tested together.</h2>
     
     <div class="blocks">
-      <div class="blk rv"><p class="k-mono">MATLAB/Simulink</p><h3>Digital twin</h3><p>JONSWAP waves (Hs 0.5 m, Tp 3 s), a slope-following 3 m raft, pitch and roll joints with gearbox stiffness and backlash, servo drives, and an inclination sensor with bias and noise.</p></div>
-      <div class="blk rv"><p class="k-mono">CODESYS V3.5 · IEC 61131-3</p><h3>PLC program</h3><p>A PI controller per axis in Structured Text (Kp 0.35, Ki 13.1, 8 Hz input filter). Latched sensor-fault detection, a safe-state ramp, a communication watchdog, stale-data hold and a joint interlock.</p></div>
-      <div class="blk rv"><p class="k-mono">Ladder logic</p><h3>Operating modes</h3><p>A Ladder layer picks the mode from a sea-state estimate: STABILIZE, ECO HOLD in a calm sea, STOW in a storm or high wind, MAINTENANCE, and E-STOP with a stop, release and reset sequence.</p></div>
-      <div class="blk rv"><p class="k-mono">OPC UA · WebVisu</p><h3>Link and HMI</h3><p>A UDP and Python bridge to the twin, then OPC UA secured with Basic256Sha256 to the soft PLC. A five-page WebVisu HMI with seven test scenarios, each checked by the PLC as PASS or FAIL.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#twin"/></svg></span><p class="k-mono">MATLAB/Simulink</p><h3>Digital twin</h3><p>JONSWAP waves (Hs 0.5 m, Tp 3 s), a slope-following 3 m raft, pitch and roll joints with gearbox stiffness and backlash, servo drives, and an inclination sensor with bias and noise.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#plc"/></svg></span><p class="k-mono">CODESYS V3.5 · IEC 61131-3</p><h3>PLC program</h3><p>A PI controller per axis in Structured Text (Kp 0.35, Ki 13.1, 8 Hz input filter). Latched sensor-fault detection, a safe-state ramp, a communication watchdog, stale-data hold and a joint interlock.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#control"/></svg></span><p class="k-mono">Ladder logic</p><h3>Operating modes</h3><p>A Ladder layer picks the mode from a sea-state estimate: STABILIZE, ECO HOLD in a calm sea, STOW in a storm or high wind, MAINTENANCE, and E-STOP with a stop, release and reset sequence.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic"><use href="assets/icons.svg#lock"/></svg></span><p class="k-mono">OPC UA · WebVisu</p><h3>Link and HMI</h3><p>A UDP and Python bridge to the twin, then OPC UA secured with Basic256Sha256 to the soft PLC. A five-page WebVisu HMI with seven test scenarios, each checked by the PLC as PASS or FAIL.</p></div>
     </div>
     <figure class="cs-fig rv"><img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 1200px) 100vw, 1150px" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the digital twin"><figcaption>The control room used for the demo video: the WebVisu HMI beside a live 3-D view of the twin.</figcaption></figure>
     <p class="rv" style="margin-top:18px;color:var(--mute);max-width:46em">Every value a datasheet can give comes from a selected product: WITTENSTEIN SP+ 140 and SP+ 100 gearboxes, Schneider BMH servo motors with Lexium 32 drives, a SICK TMM88D inclination sensor and a Sharp NU-JD550 module. The inertia comes from a CAD model of the mechanism, with a ±20° range on both axes.</p>
@@ -90,7 +92,7 @@
 </section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">04 · Results</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">04 · Results</p></div>
     <h2 class="rv">What the soft PLC achieved in simulation.</h2>
     
     <div class="cs-two">
@@ -108,7 +110,7 @@
 </section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">05 · Problems I solved</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">05 · Problems I solved</p></div>
     <h2 class="rv">Two faults found by testing, and how I fixed them.</h2>
     
     <article class="story rv"><h3>A calm-sea test that failed under load</h3><dl><dt>Symptom</dt><dd>The Calm sea scenario did not reach ECO HOLD while the screen was being recorded.</dd><dt>Cause</dt><dd>The bridge log showed no link stall. The extra latency caused short 2 Hz oscillation bursts, and the sea-state estimate counted them as waves.</dd><dt>Fix</dt><dd>A 1 Hz two-stage low-pass filter in front of the RMS only. The control law stayed the same.</dd><dt>Check</dt><dd>Checked offline on the failed log first (ECO HOLD after 130 s), then live: PASS in 157 s under recording load, and 145 s right after a Typhoon.</dd></dl></article>
@@ -117,7 +119,7 @@
 </section>
 <section class="cs-sec">
   <div class="wrap">
-    <p class="k-mono rv">06 · Limits and next steps</p>
+    <div class="rv"><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">06 · Limits and next steps</p></div>
     <h2 class="rv">What this does not prove yet.</h2>
     
     <ul class="lim rv">
@@ -127,10 +129,26 @@
       <li>After a 0.3 s link stall the pitch torque exceeded the rating in 7 to 8 of 12 cases. A recovery limiter reduced the peaks, and drive torque limits are required.</li>
       <li>The next step is a hardware test of the same PLC program.</li>
     </ul>
-    <div class="next rv"><p>Next project: a flood robot for Bomba Malaysia.</p><a class="btn solid" href="hydro.html">Hydro-Scout →</a></div>
+    <div class="next rv"><p>Next project: a flood robot for rescue teams.</p><a class="btn solid" href="hydro.html">Hydro-Scout →</a></div>
   </div>
 </section>
 </main>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="k-mono" style="color:var(--soft)">Contact</p>
+      <h2 style="margin-top:12px">Open to automation and control roles from March 2027.</h2>
+      <p>Full-time, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Roles in automation, control, PLC, mechatronics and renewable energy. Recommendation letters are available on request.</p>
+    </div>
+    <div class="box">
+      <a class="btn solid" data-mail href="#contact"><span>Email me</span><span aria-hidden="true">→</span></a>
+      <button class="btn" id="copy" type="button"><span>Copy email address</span><span aria-hidden="true">+</span></button>
+      <span class="addr" id="addr"></span>
+      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download><span>Download CV (PDF)</span><span aria-hidden="true">↓</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/"><span>LinkedIn profile</span><span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 <footer class="foot"><div class="wrap">
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Elsharkawy: PLC, HMI and Control Engineer</title>
-<meta name="description" content="Ahmed Elsharkawy, mechatronics engineer from Universiti Teknologi Malaysia. PLC and HMI programming, control design and floating solar stabilisation. Open to automation and control roles from March 2027.">
+<meta name="description" content="Ahmed Elsharkawy, PLC, HMI and control engineer for automation and manufacturing, from Universiti Teknologi Malaysia. Final year project: a PLC that keeps floating solar panels level. Open to roles from March 2027.">
 <meta name="theme-color" content="#062540">
 <link rel="canonical" href="https://engelsharkawyahmed-web.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://engelsharkawyahmed-web.github.io/">
 <meta property="og:title" content="Ahmed Elsharkawy: PLC, HMI and Control Engineer">
-<meta property="og:description" content="Ahmed Elsharkawy, mechatronics engineer from Universiti Teknologi Malaysia. PLC and HMI programming, control design and floating solar stabilisation. Open to automation and control roles from March 2027.">
+<meta property="og:description" content="Ahmed Elsharkawy, PLC, HMI and control engineer for automation and manufacturing, from Universiti Teknologi Malaysia. Final year project: a PLC that keeps floating solar panels level. Open to roles from March 2027.">
 <meta property="og:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -28,13 +28,15 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar" id="bar"></div>
 <header class="nav">
-  <a class="mark" href="#top">Ahmed Elsharkawy</a>
-  <nav aria-label="Sections"><ul>
-    <li><a href="#work">Work</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#about">About</a></li>
+  <a class="mark" href="index.html">Ahmed Elsharkawy</a>
+  <nav aria-label="Pages" id="menu"><ul>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="experience.html">Experience</a></li>
+    <li><a href="volunteering.html">Volunteering</a></li>
+    <li><a href="about.html">About</a></li>
+    <li class="m-only"><a href="#contact">Contact</a></li>
   </ul></nav>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="hire" href="#contact">Get in touch</a>
 </header>
 <main id="main">
@@ -43,7 +45,7 @@
   <div class="wrap">
     <div class="intro">
       <p class="eyebrow"><span>PLC</span><span>HMI</span><span>Control</span><span>UTM Mechatronics, 2027</span></p>
-      <h1>I write the PLC and HMI programs that keep energy systems <em>steady</em>.</h1>
+      <h1>I write PLC and HMI programs for machines, and I'm using them to keep floating solar panels <em>steady</em>.</h1>
     </div>
     <div class="about-me">
       <p class="lede">I'm <b>Ahmed Elsharkawy</b>, a final-year mechatronics engineer at Universiti Teknologi Malaysia. I spent 13 weeks on <b>PLC and HMI</b> work in an R&amp;D control team, and my final year project holds floating solar panels level with an industrial PLC.</p>
@@ -89,7 +91,7 @@
 <section class="sec" id="work">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><p class="k">01 · Selected work</p><h2>Projects, with the numbers.</h2></div>
+      <div><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k">01 · Selected work</p><h2>Projects, with the numbers.</h2></div>
       <p>Each project follows the same order: the problem, what I built, the result and the tools.</p>
     </div>
     <article class="feat rv">
@@ -107,7 +109,7 @@
           <div><dt>Storm hold</dt><dd class="v">0.11°</dd><dd class="n">Instead of 16.94° in STOW mode</dd></div>
           <div><dt>Robustness</dt><dd class="v">100/100</dd><dd class="n">Monte Carlo cases stayed stable</dd></div>
         </dl>
-        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span>Simulink</span><span>Python</span></div>
+        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-mathworks"/></svg>Simulink</span><span class="lg-chip"><svg class="lg-ic" aria-hidden="true"><use href="assets/icons.svg#logo-python"/></svg>Python</span></div>
         <div class="links">
           <a class="btn ink" href="fyp.html">Read the case study</a>
           <a class="btn dark" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo</a>
@@ -116,104 +118,25 @@
       </div>
     </article>
     <div class="grid3">
-      <a class="pc rv" href="#experience"><span class="k">Industrial training · 2026</span><h3>PLC and HMI for factory equipment</h3><span class="m">13 weeks</span><p>R&amp;D control team at ABW Technologies, Penang.</p><span class="go">See the training →</span></a>
-      <a class="pc rv" href="hydro.html"><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>Built for Bomba Malaysia for RM 383.56. Tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
-      <div class="pc rv"><span class="k">Course project</span><h3>Greenhouse irrigation PLC</h3><span class="m">CODESYS</span><p>Ladder logic with soil-moisture monitoring, TON timer sequencing and pump-protection interlocks, with a SCADA-ready layout. Tested in simulation.</p></div>
+      <a class="pc rv" href="hydro.html"><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>Designed for Bomba Malaysia's flood rescue teams, for RM 383.56. Tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
+      <a class="pc rv" href="experience.html"><span class="k">Industrial training · 2026</span><h3>PLC and HMI for factory equipment</h3><span class="m">13 weeks</span><p>R&amp;D control team at ABW Technologies, Penang.</p><span class="go">See the experience →</span></a>
+      <a class="pc rv" href="projects.html"><span class="k">More</span><h3>All projects</h3><span class="m">3 projects</span><p>The final year project, the Hydro-Scout capstone and a PLC course project.</p><span class="go">Open projects →</span></a>
     </div>
   </div>
 </section>
-<section class="sec" id="experience">
+<section class="sec" id="more">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><p class="k">02 · Experience</p><h2>Industry first, then the degree.</h2></div>
-      
-    </div>
-    <div class="xp">
-      <article class="xp-card rv">
-        <p class="when">July to October 2026 · 13 weeks</p>
-        <h3>Industrial trainee, Control Systems (R&amp;D)</h3>
-        <p class="org">ABW Technologies Sdn. Bhd., Penang</p>
-        <ul>
-          <li>Debugged PLC ladder logic and developed HMI screens for factory automation equipment.</li>
-          <li>Worked on the control program of an automated inline testing machine.</li>
-          <li>Set up Modbus TCP communication between a PLC and a vision system.</li>
-          <li>Wrote operating and maintenance manuals for the team's machines.</li>
-        </ul>
-        <p class="note">Reference and recommendation letters are available on request.</p>
-      </article>
-      <article class="xp-card rv">
-        <p class="when">Expected March 2027</p>
-        <h3>Bachelor of Electrical Engineering, Mechatronics</h3>
-        <p class="org">Universiti Teknologi Malaysia, Johor</p>
-        <ul>
-          <li>Control systems, PLC automation and embedded systems.</li>
-          <li>Mechatronics design, power electronics and robotics.</li>
-          <li>Final year project on PLC control of floating solar panels.</li>
-        </ul>
-      </article>
-    </div>
-    <details class="more"><summary>Photos from ABW Technologies</summary>
-    <div class="gal"><div class="jr">
-        <figure style="--r:1"><img src="img/w/abw-group-1400.webp" srcset="img/w/abw-group-800.webp 800w, img/w/abw-group-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 33vw" width="1000" height="1000" loading="lazy" decoding="async" alt="The R&amp;D team group photo in front of the company logo"><figcaption>With the R&amp;D team at ABW Technologies.</figcaption></figure>
-        <figure style="--r:1"><img src="img/w/abw-cert-1400.webp" srcset="img/w/abw-cert-800.webp 800w, img/w/abw-cert-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 33vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Ahmed holding his internship certificate with two members of the mechanical team"><figcaption>With the mechanical team, holding the internship certificate.</figcaption></figure>
-        <figure style="--r:1"><img src="img/w/abw-selfie-1400.webp" srcset="img/w/abw-selfie-800.webp 800w, img/w/abw-selfie-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 33vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Ahmed with his supervisor, holding the internship certificate"><figcaption>With my supervisor at ABW Technologies.</figcaption></figure>
-    </div></div>
-    </details>
-  </div>
-</section>
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><p class="k">03 · Skills</p><h2>What I use, and where I used it.</h2></div>
-      
-    </div>
-    <div class="skm-head" aria-hidden="true"><span>Area</span><span>Tools and methods</span><span>Used in</span></div>
-    <div class="skm">
-      <div class="skr rv"><h3>PLC and HMI</h3><p class="items">CODESYS (IEC 61131-3), Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text, state machines, WebVisu, InoTouchPad, NB-Designer</p><p class="used"><a href="fyp.html">FYP</a><a href="#experience">ABW</a><span>Greenhouse</span></p></div>
-      <div class="skr rv"><h3>Control and modelling</h3><p class="items">PI and PID design and tuning, loop and delay margins, MATLAB/Simulink, digital twin, virtual commissioning</p><p class="used"><a href="fyp.html">FYP</a></p></div>
-      <div class="skr rv"><h3>Communication</h3><p class="items">OPC UA (Basic256Sha256), Modbus TCP, UDP, Ethernet, SCADA basics</p><p class="used"><a href="fyp.html">FYP</a><a href="#experience">ABW</a></p></div>
-      <div class="skr rv"><h3>Motion and hardware</h3><p class="items">Servo and stepper setup, homing, pneumatics, sensor integration, ESP32, CAD, waterproofing</p><p class="used"><a href="#experience">ABW</a><a href="hydro.html">Hydro-Scout</a></p></div>
-      <div class="skr rv"><h3>Software and analysis</h3><p class="items">Python (test automation, data analysis), Monte Carlo and sensitivity studies, Git and GitHub, C</p><p class="used"><a href="fyp.html">FYP</a></p></div>
-      <div class="skr rv"><h3>Renewable energy</h3><p class="items">Floating PV systems, solar PV system design</p><p class="used"><a href="fyp.html">FYP</a><a href="#about">PV training</a></p></div>
-      <div class="skr rv"><h3>Working practice</h3><p class="items">Technical documentation, operating manuals, fault diagnosis, report writing</p><p class="used"><a href="#experience">ABW</a></p></div>
-    </div>
-    <p class="langs" style="margin-top:20px;color:var(--mute)">Languages: Arabic (native), English (professional working proficiency).</p>
-  </div>
-</section>
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><p class="k">04 · About</p><h2>Control engineering, applied to clean energy.</h2></div>
+      <div><svg class="rung" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k">02 · About me</p><h2>Control engineering, applied to clean energy.</h2></div>
       
     </div>
     <div class="ab">
       <figure class="pic rv"><img src="img/w/me-800.webp" srcset="img/w/me-800.webp 700w" sizes="(max-width: 900px) 240px, 300px" width="700" height="700" loading="lazy" decoding="async" alt="Portrait of Ahmed Elsharkawy in a grey blazer and tie"></figure>
       <div class="rv">
-        <p class="lead">I am a final-year Electrical Engineering student, specialising in Mechatronics, at Universiti Teknologi Malaysia. My strongest area is control and PLC automation.</p>
-        <p>I spent thirteen weeks in an R&amp;D control team in Penang, and my final year project is a PLC-based stabiliser for floating solar panels, tested against a Simulink digital twin. I am drawn to renewable energy, and I want to build automation that keeps energy systems running reliably.</p>
-        <dl class="facts">
-          <div><dt>Degree</dt><dd>March 2027</dd></div>
-          <div><dt>Languages</dt><dd>Arabic, English</dd></div>
-          <div><dt>Looking for</dt><dd>Automation and control</dd></div>
-        </dl>
+        <p class="lead">I am a final-year Electrical Engineering (Mechatronics) student at Universiti Teknologi Malaysia. My strongest area is control and PLC automation.</p>
+        <div class="cta" style="margin-top:24px"><a class="btn ink" href="about.html">About me</a><a class="btn dark" href="experience.html">Experience and skills</a><a class="btn dark" href="volunteering.html">Volunteering</a></div>
       </div>
     </div>
-    <div class="ledger">
-      <div class="lg rv"><time>Jan 2026</time><div><h3>Theme Award, Control and Mechatronics</h3><p>Hydro-Scout capstone project, as team lead.</p></div></div>
-      <div class="lg rv"><time>May 2025</time><div><h3>Solar PV system design training</h3><p>Certified workshop on panel configuration and system integration, with a visit to a large solar park. IEEE UTM PES SBC.</p></div></div>
-      <div class="lg rv"><time>Course</time><div><h3>First place, course competition</h3><p>Designed a high-accuracy projectile system.</p></div></div>
-      <div class="lg rv"><time>Jul–Nov 2024</time><div><h3>Head of Control, Arabic Culture Day</h3><p>Ran lighting, sound and live show operations, and designed graphics for the Media Committee. Certificate of appreciation from UTM.</p></div></div>
-      <div class="lg rv"><time>2024</time><div><h3>Head of Social Committee, ISS Egypt UTM</h3><p>Organised Welcome Day and Appreciation Day, managing volunteers, logistics and coordination.</p></div></div>
-    </div>
-    <details class="more" id="events"><summary>Event photos: R.A.C.E to Zero, 2026</summary>
-    <p style="color:var(--mute);margin-bottom:18px">I attended the R.A.C.E to Zero energy-transition series in Kuala Lumpur, Johor and Penang in 2026, and wrote about what I learned.</p>
-    <div class="ev">
-      <figure><img src="img/w/race-host-1400.webp" srcset="img/w/race-host-800.webp 800w, img/w/race-host-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="857" loading="lazy" decoding="async" alt="Ahmed with the host at R.A.C.E to Zero, Johor Edition"><figcaption>With the host at R.A.C.E to Zero, Johor Edition, June 2026.</figcaption></figure>
-      <figure><img src="img/w/race-badge-1400.webp" srcset="img/w/race-badge-800.webp 800w, img/w/race-badge-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="857" loading="lazy" decoding="async" alt="Attendee badge for R.A.C.E to Zero, Johor Edition"><figcaption>Attendee badge, Johor Edition, June 2026.</figcaption></figure>
-      <figure><img src="img/w/race-slide-1400.webp" srcset="img/w/race-slide-800.webp 800w, img/w/race-slide-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="857" loading="lazy" decoding="async" alt="Conference slide on the key components of a floating solar system"><figcaption>A session slide on the key components of a floating solar system, Penang Edition, August 2026.</figcaption></figure>
-      <figure><img src="img/w/race-fpv-1400.webp" srcset="img/w/race-fpv-800.webp 800w, img/w/race-fpv-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="857" loading="lazy" decoding="async" alt="Conference slide on a 13 MWp floating solar farm"><figcaption>A session slide on a 13 MWp floating solar farm in Dengkil, Selangor.</figcaption></figure>
-    </div>
-    </details>
   </div>
 </section>
 </main>
@@ -221,7 +144,7 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
-      <p class="k-mono" style="color:var(--soft)">05 · Contact</p>
+      <p class="k-mono" style="color:var(--soft)">Contact</p>
       <h2 style="margin-top:12px">Open to automation and control roles from March 2027.</h2>
       <p>Full-time, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Roles in automation, control, PLC, mechatronics and renewable energy. Recommendation letters are available on request.</p>
     </div>
