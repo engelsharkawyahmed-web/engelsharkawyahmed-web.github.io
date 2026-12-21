@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ahmed Elsharkawy portfolio</title>
+<title>Ahmed Elsharkawy: PLC, HMI and Control Engineer</title>
 <meta name="claude:search" content="Personal engineering portfolio of a mechatronics graduate specialising in PLC automation and control. Opens with a full-screen interactive animation of a floating solar panel on waves that reacts to the pointer and can be switched between uncontrolled and actively stabilised. Then shows the final year project, student projects, training, skills and contact details. Dark marine hero with light content sections and a floating glass navigation bar. Also called a CV website or automation engineer portfolio.">
 <meta name="description" content="Ahmed Elsharkawy, mechatronics engineer from Universiti Teknologi Malaysia. PLC and HMI programming, control design and floating solar stabilisation. Open to automation and control roles from March 2027.">
 <meta name="theme-color" content="#06202B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Ahmed Elsharkawy, automation and control engineer">
+<meta property="og:title" content="Ahmed Elsharkawy: PLC, HMI and Control Engineer">
 <meta property="og:description" content="PLC and HMI programming, control design and floating solar stabilisation. Mechatronics, Universiti Teknologi Malaysia, graduating March 2027.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306202B'/%3E%3Cpath d='M12 40q10-12 20 0t20 0' fill='none' stroke='%23FFB41F' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 24h32' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -63,6 +63,14 @@ a{color:var(--teal)}
 .btn:hover{border-color:#fff;background:rgba(255,255,255,.1)}
 .btn.solid{background:var(--sun);border-color:var(--sun);color:#1A1200}
 .btn.solid:hover{background:#FFC650;border-color:#FFC650}
+.avail{margin-top:18px;font-size:15.5px;color:#BFD6DA;max-width:34em}
+.proof{background:var(--deep);color:#fff;padding:34px 0 40px;border-top:1px solid rgba(255,255,255,.12)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.proof dl{margin:0}
+.proof dt{font:700 clamp(26px,3.2vw,40px) var(--display);letter-spacing:-.02em;color:var(--sun);line-height:1.1}
+.proof dd{margin:8px 0 0;font-size:14.5px;color:#C3D6D9;max-width:15em}
+.tools a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+@media (max-width:820px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:56px}
 .seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:3px;background:rgba(6,32,43,.45)}
 .seg button{font:600 14px var(--body);border:0;background:transparent;color:#B9CFD3;padding:8px 16px;border-radius:999px;cursor:pointer}
@@ -70,7 +78,7 @@ a{color:var(--teal)}
 .read{font-size:15px;color:#B9CFD3;font-variant-numeric:tabular-nums}
 .read b{display:inline-block;min-width:4.2em;color:var(--sun);font-weight:600}
 .note{font-size:13px;color:#8FAAB0;flex-basis:100%}
-@media (max-width:820px){.hero{min-height:1000px}.hero .wrap{justify-content:flex-start}.ctrl{margin-top:32px}}
+@media (max-width:820px){.hero{min-height:1180px}.hero .wrap{justify-content:flex-start}.ctrl{margin-top:32px}}
 
 /* sections */
 .sec{padding:120px 0 0}
@@ -214,9 +222,11 @@ a{color:var(--teal)}
   <div class="wrap">
     <div>
       <h1><span>Ahmed</span><span>Elsharkawy</span></h1>
-      <p class="lede">Mechatronics engineer from Universiti Teknologi Malaysia. I write <b>PLC and HMI</b> programs, and I am designing the <b>control</b> that keeps floating solar panels level on moving water.</p>
+      <p class="lede">Mechatronics engineer from Universiti Teknologi Malaysia. I write <b>PLC and HMI</b> programs, and I built and tested the <b>control</b> that keeps floating solar panels level on moving water.</p>
+      <p class="avail">Open to PLC, HMI and control roles from March 2027 &middot; Johor Bahru, Kuala Lumpur, Penang</p>
       <div class="cta">
         <a class="btn solid" href="#work">See my work</a>
+        <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
         <a class="btn" href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a>
       </div>
     </div>
@@ -226,8 +236,16 @@ a{color:var(--teal)}
         <button type="button" id="on" aria-pressed="true">PID control on</button>
       </div>
       <span class="read">Panel tilt <b id="tilt">0.0°</b></span>
-      <span class="note">Move across the scene to change the waves. An illustration of my final year project idea, not simulation results.</span>
+      <span class="note">Move across the scene to change the waves. An illustration of the idea. My measured results are in the project section below.</span>
     </div>
+  </div>
+</section>
+<section class="proof" aria-label="Key results">
+  <div class="wrap">
+    <dl><dt>75%</dt><dd>less panel tilt in simulation, real PLC in the loop</dd></dl>
+    <dl><dt>49%</dt><dd>less drive energy from the operating modes</dd></dl>
+    <dl><dt>13 weeks</dt><dd>PLC and HMI work in an R&amp;D team</dd></dl>
+    <dl><dt>Theme Award</dt><dd>Hydro-Scout capstone, Control &amp; Mechatronics</dd></dl>
   </div>
 </section>
 
@@ -265,6 +283,7 @@ a{color:var(--teal)}
         </ul>
         <p class="tools">CODESYS, IEC 61131-3, OPC UA, MATLAB/Simulink, Python, digital twin</p>
         <p class="tools">All results come from simulation and a soft PLC. No hardware was built.</p>
+        <p class="tools"><a href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning" rel="noopener">Code and demo video on GitHub</a></p>
       </div>
       <div class="shots">
         <figure>
@@ -423,8 +442,10 @@ a{color:var(--teal)}
       <p>Full-time, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Roles in automation, control, PLC, mechatronics and renewable energy. Recommendation letters are available on request.</p>
     </div>
     <div class="box">
-      <button class="btn solid" id="copy" type="button"><span id="copyLabel">Copy email address</span><span aria-hidden="true">+</span></button>
+      <a class="btn solid" href="mailto:ahmedalsharkawy26523@gmail.com?subject=Automation%20engineer%20role"><span>Email me</span><span aria-hidden="true">+</span></a>
+      <button class="btn" id="copy" type="button"><span id="copyLabel">Copy email address</span><span aria-hidden="true">+</span></button>
       <span class="addr">ahmedalsharkawy26523@gmail.com</span>
+      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download><span>Download CV (PDF)</span><span aria-hidden="true">+</span></a>
       <a class="btn" href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/"><span>LinkedIn profile</span><span aria-hidden="true">+</span></a>
     </div>
   </div>
