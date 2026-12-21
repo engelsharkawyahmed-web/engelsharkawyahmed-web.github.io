@@ -7,10 +7,17 @@
 <meta name="claude:search" content="Personal engineering portfolio of a mechatronics graduate specialising in PLC automation and control. Opens with a full-screen interactive animation of a floating solar panel on waves that reacts to the pointer and can be switched between uncontrolled and actively stabilised. Then shows the final year project, student projects, training, skills and contact details. Dark marine hero with light content sections and a floating glass navigation bar. Also called a CV website or automation engineer portfolio.">
 <meta name="description" content="Ahmed Elsharkawy, mechatronics engineer from Universiti Teknologi Malaysia. PLC and HMI programming, control design and floating solar stabilisation. Open to automation and control roles from March 2027.">
 <meta name="theme-color" content="#06202B">
+<link rel="canonical" href="https://engelsharkawyahmed-web.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://engelsharkawyahmed-web.github.io/">
+<meta property="og:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmed Elsharkawy, PLC, HMI and control engineer, with three key results">
 <meta property="og:title" content="Ahmed Elsharkawy: PLC, HMI and Control Engineer">
 <meta property="og:description" content="PLC and HMI programming, control design and floating solar stabilisation. Mechatronics, Universiti Teknologi Malaysia, graduating March 2027.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306202B'/%3E%3Cpath d='M12 40q10-12 20 0t20 0' fill='none' stroke='%23FFB41F' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 24h32' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ahmed Elsayed Elsharkawy","jobTitle":"Mechatronics engineer","alumniOf":"Universiti Teknologi Malaysia","knowsAbout":["PLC programming","HMI design","PID control","MATLAB/Simulink","Floating photovoltaic systems"],"sameAs":["https://www.linkedin.com/in/ahmedelsayedelsharkawy/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -70,6 +77,26 @@ a{color:var(--teal)}
 .proof dt{font:700 clamp(26px,3.2vw,40px) var(--display);letter-spacing:-.02em;color:var(--sun);line-height:1.1}
 .proof dd{margin:8px 0 0;font-size:14.5px;color:#C3D6D9;max-width:15em}
 .tools a{color:var(--teal);font-weight:600;text-underline-offset:3px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--sun);color:#1A1200;font-weight:600;padding:10px 16px;border-radius:10px;text-decoration:none}
+.skip:focus{top:12px}
+.seg button{min-height:44px}
+.tools a{display:inline-block;padding:10px 0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 72px}
+.card{display:flex;flex-direction:column;gap:6px;padding:24px;border:1px solid var(--rule);border-radius:20px;background:#fff;color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.card .k{font-size:13.5px;font-weight:600;color:var(--teal)}
+.card h3{font-size:20px;font-weight:700;line-height:1.25}
+.card .m{font:700 clamp(26px,2.8vw,34px) var(--display);letter-spacing:-.02em;margin-top:8px}
+.card .d{font-size:14.5px;color:var(--mute)}
+.card .go{margin-top:auto;padding-top:14px;font-size:14.5px;font-weight:600;color:var(--teal)}
+details.more{margin-top:22px;grid-column:1/-1}
+details.more>summary{cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;color:var(--teal);padding:10px 18px;border:1.5px solid var(--rule);border-radius:999px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";font-weight:700}
+details.more[open]>summary::before{content:"\2212"}
+details.more>summary:hover{border-color:var(--teal)}
+details.more[open]>summary{margin-bottom:24px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
 @media (max-width:820px){.proof .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:56px}
 .seg{display:inline-flex;border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:3px;background:rgba(6,32,43,.45)}
@@ -203,6 +230,7 @@ a{color:var(--teal)}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 <div class="bar" id="bar"></div>
 <header class="nav">
   <a class="mark" href="#top">Ahmed Elsharkawy</a>
@@ -210,7 +238,6 @@ a{color:var(--teal)}
     <li><a class="l" href="#about">About</a></li>
     <li><a class="l" href="#work">Work</a></li>
     <li><a class="l" href="#training">Training</a></li>
-    <li><a class="l" href="#events">Events</a></li>
     <li><a class="l" href="#skills">Skills</a></li>
   </ul></nav>
   <a class="hire" href="#contact">Get in touch</a>
@@ -269,8 +296,13 @@ a{color:var(--teal)}
   <div class="wrap">
     <h2>Selected work</h2>
     <p class="sub">A final year project tested in simulation, and two earlier projects built with a team and on my own.</p>
+    <div class="cards">
+      <a class="card" href="#fyp"><span class="k">Final year project</span><h3>PLC stabiliser for floating solar panels</h3><span class="m">75% less tilt</span><span class="d">CODESYS soft PLC and a Simulink digital twin over OPC UA. Simulation only.</span><span class="go">Read the project &rarr;</span></a>
+      <a class="card" href="#training"><span class="k">Industrial training</span><h3>PLC and HMI for factory equipment</h3><span class="m">13 weeks</span><span class="d">R&amp;D control team at ABW Technologies, Penang.</span><span class="go">See the training &rarr;</span></a>
+      <a class="card" href="#hs"><span class="k">Capstone, team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><span class="d">Low-cost robot for Bomba Malaysia, RM 383.56. Try the simulator.</span><span class="go">Drive the robot &rarr;</span></a>
+    </div>
 
-    <article class="fyp">
+    <article class="fyp" id="fyp">
       <div class="txt">
         <span class="status">Final year project, submission pending</span>
         <h3>Keeping floating solar panels level on moving water</h3>
@@ -287,14 +319,6 @@ a{color:var(--teal)}
       </div>
       <div class="shots">
         <figure>
-          <img src="img/fpv-system.jpg" width="1600" height="949" loading="lazy" alt="Illustration of a floating solar array with an IMU sensor, an active stabilisation module and a PLC control station on shore">
-          <figcaption>Concept illustration of the system: IMU, stabilisation module and PLC station. AI-generated.</figcaption>
-        </figure>
-        <figure>
-          <img src="img/fyp2-architecture.jpg" width="1389" height="844" loading="lazy" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI">
-          <figcaption>System architecture: the Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA.</figcaption>
-        </figure>
-        <figure>
           <img src="img/fyp2-tilt.jpg" width="1400" height="784" loading="lazy" alt="Panel tilt over time with and without the PLC controller">
           <figcaption>Panel tilt with and without control in a nominal sea. The controller removes most of the wave-induced motion.</figcaption>
         </figure>
@@ -302,12 +326,23 @@ a{color:var(--teal)}
           <img src="img/fyp2-control-room.jpg" width="1400" height="788" loading="lazy" alt="Control room screen with the PLC operator HMI next to a live three-dimensional view of the digital twin">
           <figcaption>The control room: the CODESYS WebVisu HMI beside a live 3-D view of the twin.</figcaption>
         </figure>
-      </div>
-    </article>
-    <figure class="wide">
+        <details class="more"><summary>More figures: architecture and background</summary>
+        <figure>
+          <img src="img/fyp2-architecture.jpg" width="1389" height="844" loading="lazy" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI">
+          <figcaption>System architecture: the Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/fpv-system.jpg" width="1600" height="949" loading="lazy" alt="Illustration of a floating solar array with an IMU sensor, an active stabilisation module and a PLC control station on shore">
+          <figcaption>Concept illustration of the system: IMU, stabilisation module and PLC station. AI-generated.</figcaption>
+        </figure>
+        <figure class="wide">
       <img src="img/fpv-intro.jpg" width="1559" height="1009" loading="lazy" alt="Illustration of the benefits and challenges of floating photovoltaic systems">
       <figcaption>Background: the benefits and challenges of floating PV that motivate the project. AI-generated illustration.</figcaption>
     </figure>
+        </details>
+      </div>
+    </article>
+
 
     <div class="rows">
       <article class="row">
@@ -347,6 +382,7 @@ a{color:var(--teal)}
       </div>
       <p class="hs-note">A simulation to show how the real robot works, not measured data. The auto demo runs faster than real time. The real prototype has an ESP32, two DC motors with differential steering (about 0.22 m/s), a flow sensor and a fish finder, and cost RM 383.56. It was tested in a lab tank, a pool and a lake.</p>
     </div>
+    <details class="more"><summary>Photos from the Hydro-Scout project</summary>
     <div class="gal">
       <div class="jr">
         <figure style="--r:1.333"><img src="img/hydro-team.jpg?v=2" width="1300" height="975" loading="lazy" alt="The team at the Electrical Engineering Capstone Showcase holding the robot and poster"><figcaption>With the team at the Electrical Engineering Capstone Showcase, UTM.</figcaption></figure>
@@ -358,6 +394,7 @@ a{color:var(--teal)}
         <figure style="--r:.75"><img src="img/hydro-build.jpg" width="810" height="1080" loading="lazy" alt="Team members assembling the robot electronics around a table"><figcaption>Assembling the electronics with the team.</figcaption></figure>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -380,6 +417,7 @@ a{color:var(--teal)}
         <p>Coursework in control systems, PLC automation, embedded systems, mechatronics design, power electronics and robotics.</p>
       </div>
     </div>
+    <details class="more"><summary>Photos from ABW Technologies</summary>
     <div class="gal">
       <div class="jr">
         <figure style="--r:1"><img src="img/abw-group.jpg" width="1000" height="1000" loading="lazy" alt="The R&amp;D team group photo in front of the company logo"><figcaption>With the R&amp;D team at ABW Technologies.</figcaption></figure>
@@ -387,22 +425,9 @@ a{color:var(--teal)}
         <figure style="--r:1"><img src="img/abw-selfie.jpg" width="1000" height="1000" loading="lazy" alt="Ahmed with his supervisor, holding the internship certificate"><figcaption>With my supervisor at ABW Technologies.</figcaption></figure>
       </div>
     </div>
+    </details>
   </div>
 </section>
-
-<section class="sec" id="events">
-  <div class="wrap">
-    <h2>Industry events</h2>
-    <p class="sub">I attended the R.A.C.E to Zero energy-transition series in Johor and Penang in 2026, and wrote about what I learned.</p>
-    <div class="ev">
-      <figure><img src="img/race-host.jpg" width="1000" height="857" loading="lazy" alt="Ahmed with the host at R.A.C.E to Zero, Johor Edition"><figcaption>With the host at R.A.C.E to Zero, Johor Edition, June 2026.</figcaption></figure>
-      <figure><img src="img/race-badge.jpg" width="1000" height="857" loading="lazy" alt="Attendee badge for R.A.C.E to Zero, Johor Edition"><figcaption>Attendee badge, Johor Edition, June 2026.</figcaption></figure>
-      <figure><img src="img/race-slide.jpg" width="1000" height="857" loading="lazy" alt="Conference slide on the key components of a floating solar system"><figcaption>A session slide on the key components of a floating solar system, Penang Edition, August 2026.</figcaption></figure>
-      <figure><img src="img/race-fpv.jpg" width="1000" height="857" loading="lazy" alt="Conference slide on a 13 MWp floating solar farm"><figcaption>A session slide on a 13 MWp floating solar farm in Dengkil, Selangor.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="sec" id="skills">
   <div class="wrap">
     <h2>Skills</h2>
@@ -431,6 +456,15 @@ a{color:var(--teal)}
       <div class="lg"><time>2024</time><div><h3>Head of Social Committee, ISS Egypt UTM</h3><p>Organised Welcome Day and Appreciation Day, managing volunteers, logistics and coordination.</p></div></div>
       <div class="lg"><time>University course</time><div><h3>First place, course competition</h3><p>Designed a high-accuracy projectile system. Also completed first aid and SolidWorks workshops through ISS Egypt UTM.</p></div></div>
     </div>
+    <details class="more" id="events"><summary>Event photos: R.A.C.E to Zero, 2026</summary>
+    <p class="sub">I attended the R.A.C.E to Zero energy-transition series in Johor and Penang in 2026, and wrote about what I learned.</p>
+    <div class="ev">
+      <figure><img src="img/race-host.jpg" width="1000" height="857" loading="lazy" alt="Ahmed with the host at R.A.C.E to Zero, Johor Edition"><figcaption>With the host at R.A.C.E to Zero, Johor Edition, June 2026.</figcaption></figure>
+      <figure><img src="img/race-badge.jpg" width="1000" height="857" loading="lazy" alt="Attendee badge for R.A.C.E to Zero, Johor Edition"><figcaption>Attendee badge, Johor Edition, June 2026.</figcaption></figure>
+      <figure><img src="img/race-slide.jpg" width="1000" height="857" loading="lazy" alt="Conference slide on the key components of a floating solar system"><figcaption>A session slide on the key components of a floating solar system, Penang Edition, August 2026.</figcaption></figure>
+      <figure><img src="img/race-fpv.jpg" width="1000" height="857" loading="lazy" alt="Conference slide on a 13 MWp floating solar farm"><figcaption>A session slide on a 13 MWp floating solar farm in Dengkil, Selangor.</figcaption></figure>
+    </div>
+    </details>
   </div>
 </section>
 </main>
