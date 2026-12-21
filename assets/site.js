@@ -36,3 +36,9 @@
     try{navigator.clipboard.writeText(mail).then(function(){cl.textContent='Copied'},function(){cl.textContent='Select the address below'})}catch(e){cl.textContent='Select the address below'}
   })}
 })();
+/* small-screen menu */
+(function(){
+  var b=document.querySelector('.menu'),h=document.querySelector('.nav');if(!b||!h)return;
+  b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});
+  h.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.textContent='Menu'})});
+})();
