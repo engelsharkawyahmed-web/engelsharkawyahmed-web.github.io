@@ -236,7 +236,7 @@ a{color:var(--teal)}
     <figure class="pic"><img src="img/me.jpg?v=2" width="1000" height="1000" alt="Portrait of Ahmed Elsharkawy in a grey blazer and tie"></figure>
     <div>
       <h2>Control engineering, applied to clean energy.</h2>
-      <p>I am a final-year Electrical Engineering student, specialising in Mechatronics, at Universiti Teknologi Malaysia. My strongest area is control and PLC automation. I spent thirteen weeks in an R&amp;D control team in Penang, and my final year project applies PID control to floating solar panels.</p>
+      <p>I am a final-year Electrical Engineering student, specialising in Mechatronics, at Universiti Teknologi Malaysia. My strongest area is control and PLC automation. I spent thirteen weeks in an R&amp;D control team in Penang, and my final year project is a PLC-based stabiliser for floating solar panels, tested against a Simulink digital twin.</p>
       <p>I am drawn to renewable energy, and I want to build automation that keeps energy systems running reliably.</p>
       <dl class="facts">
         <div><dt>Degree</dt><dd>March 2027</dd></div>
@@ -250,19 +250,21 @@ a{color:var(--teal)}
 <section class="sec" id="work">
   <div class="wrap">
     <h2>Selected work</h2>
-    <p class="sub">A final year project in progress, and two earlier projects built with a team and on my own.</p>
+    <p class="sub">A final year project tested in simulation, and two earlier projects built with a team and on my own.</p>
 
     <article class="fyp">
       <div class="txt">
-        <span class="status">In progress, early results</span>
+        <span class="status">Final year project, submission pending</span>
         <h3>Keeping floating solar panels level on moving water</h3>
-        <p>Waves tilt floating photovoltaic panels and stress their mounts. My final year project is a PLC-run active stabilisation platform: a 2-DOF gimbal that counters pitch and roll in a closed loop, so the panel stays pointed where it should.</p>
+        <p>Waves tilt floating photovoltaic panels and stress their mounts. My final year project asks whether an industrial PLC can hold a panel level with a two-axis gimbal. Before any hardware exists, I connected a Simulink digital twin of the waves, raft, gearboxes, servo drives and sensor to a CODESYS soft PLC over secure OPC UA, and commissioned the controller virtually.</p>
         <ul class="pts">
-          <li>Modelling the platform and the wave disturbance.</li>
-          <li>Designing a closed-loop PID controller for pitch and roll.</li>
-          <li>Validating the response in MATLAB/Simulink against wave-induced disturbances.</li>
+          <li>With the real PLC in the loop, simulated panel tilt fell by about 75 % (RMS).</li>
+          <li>Operating modes (stabilize, eco hold, stow, E-stop) cut drive energy by 49 % over a changing sea. In a storm the joint stayed at 0.11 degrees instead of 16.94.</li>
+          <li>100 Monte Carlo cases with the mechanical parameters changed by 30 % all stayed stable.</li>
+          <li>A five-page WebVisu HMI and seven PASS/FAIL scenarios, such as a typhoon, an IMU fault and a lost link, checked on the PLC.</li>
         </ul>
-        <p class="tools">PID, MATLAB/Simulink, PLC, gimbal, floating PV</p>
+        <p class="tools">CODESYS, IEC 61131-3, OPC UA, MATLAB/Simulink, Python, digital twin</p>
+        <p class="tools">All results come from simulation and a soft PLC. No hardware was built.</p>
       </div>
       <div class="shots">
         <figure>
@@ -270,16 +272,16 @@ a{color:var(--teal)}
           <figcaption>Concept illustration of the system: IMU, stabilisation module and PLC station. AI-generated.</figcaption>
         </figure>
         <figure>
-          <img src="img/fyp-scopes.jpg" width="1200" height="1028" loading="lazy" alt="Two Simulink scope plots. The ocean disturbance swings about 15 units either way while the net platform deflection stays close to zero.">
-          <figcaption>Early Simulink result for roll (top) and pitch (bottom). The composite ocean disturbance in orange swings by roughly 15 units either way, while the net platform deflection in blue stays close to zero.</figcaption>
+          <img src="img/fyp2-architecture.jpg" width="1389" height="844" loading="lazy" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI">
+          <figcaption>System architecture: the Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA.</figcaption>
         </figure>
         <figure>
-          <img src="img/fyp-simulink.jpg" width="1200" height="1028" loading="lazy" alt="Simulink block diagram with pitch and roll loops, each with wave disturbance, PID controller and actuator dynamics">
-          <figcaption>The Simulink model. Swell and chop disturbances enter each axis, and a PID controller drives the actuator and gimbal dynamics back toward a 0 degree reference.</figcaption>
+          <img src="img/fyp2-tilt.jpg" width="1400" height="784" loading="lazy" alt="Panel tilt over time with and without the PLC controller">
+          <figcaption>Panel tilt with and without control in a nominal sea. The controller removes most of the wave-induced motion.</figcaption>
         </figure>
         <figure>
-          <img src="img/fyp-flow.jpg" width="1200" height="1028" loading="lazy" alt="Flowchart of the control loop from IMU measurement to PID processing and corrective commands">
-          <figcaption>The control flow on the PLC: read the IMU, compute pitch and roll error, run the PID, send corrective commands, repeat.</figcaption>
+          <img src="img/fyp2-control-room.jpg" width="1400" height="788" loading="lazy" alt="Control room screen with the PLC operator HMI next to a live three-dimensional view of the digital twin">
+          <figcaption>The control room: the CODESYS WebVisu HMI beside a live 3-D view of the twin.</figcaption>
         </figure>
       </div>
     </article>
