@@ -366,3 +366,14 @@ div.pc:hover{transform:none;box-shadow:none;border-color:var(--rule)}
 .nav{view-transition-name:site-nav}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* featured card: the whole screenshot on top, nothing cropped; text and results side by side below */
+.feat{grid-template-columns:1fr}
+.feat .media{display:block;padding:0;min-height:0}
+.feat .media img{position:static;width:100%;height:auto;object-fit:initial}
+@media (min-width:961px){
+  .feat .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:40px;align-items:start}
+  .feat .body>*{grid-column:1}
+  .feat .body>.res{grid-column:2;grid-row:1 / span 6;margin-top:0}
+}
+/* safety: inline icons never grow past their box */
+svg.ic,svg.lg-ic{max-width:24px;max-height:24px}
