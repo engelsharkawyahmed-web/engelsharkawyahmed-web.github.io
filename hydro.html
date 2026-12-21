@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hydro-Scout flood robot · Ahmed Elsharkawy</title>
+<meta name="description" content="Hydro-Scout, a low-cost remote-operated robot built for Bomba Malaysia that measures floodwater depth and current. Theme Award, Control and Mechatronics Engineering, EECS 2026.">
+<meta name="theme-color" content="#062540">
+<link rel="canonical" href="https://engelsharkawyahmed-web.github.io/hydro.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://engelsharkawyahmed-web.github.io/hydro.html">
+<meta property="og:title" content="Hydro-Scout flood robot · Ahmed Elsharkawy">
+<meta property="og:description" content="Hydro-Scout, a low-cost remote-operated robot built for Bomba Malaysia that measures floodwater depth and current. Theme Award, Control and Mechatronics Engineering, EECS 2026.">
+<meta property="og:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmed Elsharkawy, PLC, HMI and control engineer, with three key results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062540'/%3E%3Cpath d='M12 40q10-12 20 0t20 0' fill='none' stroke='%23F0A315' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 24h32' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" id="bar"></div>
+<header class="nav">
+  <a class="mark" href="index.html#top">Ahmed Elsharkawy</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul></nav>
+  <a class="hire" href="index.html#contact">Get in touch</a>
+</header>
+<main id="main">
+<header class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#work">← All work</a>
+    <p class="status"><i class="led" aria-hidden="true"></i>Capstone · UTM Electrical Engineering · January 2026 · Team lead</p>
+    <h1>Hydro-Scout: a low-cost robot that checks floodwater before rescuers go in</h1>
+    <p class="sum">In floodwater you cannot see the bottom or the current. Hydro-Scout is a remote-operated robot, built for Bomba Malaysia, that measures water depth and current ahead of a rescue team.</p>
+    <div class="cta">
+      <a class="btn solid" href="#sim">Drive the robot</a>
+      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
+    </div>
+    <div class="cs-meta"><span>ESP32</span><span>DC motor drive</span><span>Flow sensor</span><span>Fish finder</span><span>CAD</span><span>Waterproofing</span></div>
+  </div>
+</header>
+<section class="readouts" aria-label="Key results"><div class="wrap"><div class="ro"><span class="lbl">Cost</span><span class="val">RM 383<small>.56</small></span><p>Total for the working prototype</p></div><div class="ro"><span class="lbl">Speed</span><span class="val">0.22<small> m/s</small></span><p>Two DC motors, differential steering</p></div><div class="ro"><span class="lbl">Tested</span><span class="val">3<small> sites</small></span><p>A lab tank, a pool and a lake</p></div><div class="ro"><span class="lbl">Award</span><span class="val"><span style="font-size:.62em">Theme Award</span></span><p>Control and Mechatronics Engineering, EECS 2026</p></div></div></section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">01 · My role</p>
+    <h2 class="rv">I proposed the idea and led a team of four.</h2>
+    
+    <div class="cs-two">
+      <div class="rv">
+        <p>I did the CAD design and the look of the robot, built the waterproof enclosure and the floating control dashboard, integrated the components, and helped the team with testing and control.</p>
+      </div>
+      <ul class="lim rv" style="margin-top:0">
+        <li>Idea and team lead</li>
+        <li>CAD design and the robot's look</li>
+        <li>Waterproof enclosure</li>
+        <li>Floating control dashboard</li>
+        <li>Component integration, testing and control support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">02 · How it works</p>
+    <h2 class="rv">Drive, sense, report.</h2>
+    
+    <div class="blocks">
+      <div class="blk rv"><p class="k-mono">Two DC motors</p><h3>Drive</h3><p>Two DC motors on a Cytron MDD3A driver, with differential steering at about 0.22 m/s.</p></div>
+      <div class="blk rv"><p class="k-mono">Depth and current</p><h3>Sense</h3><p>A water flow sensor for the current and a fish finder for the depth.</p></div>
+      <div class="blk rv"><p class="k-mono">ESP32 and dashboard</p><h3>Control</h3><p>An ESP32 with a joystick and an LCD on a floating dashboard (400 × 300 × 60 mm), over a wired data link.</p></div>
+      <div class="blk rv"><p class="k-mono">Waterproof and low cost</p><h3>Build</h3><p>A sealed enclosure and a CAD-designed body, for RM 383.56 in total.</p></div>
+    </div>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">03 · Try it</p>
+    <h2 class="rv">Map a murky pond.</h2>
+    <p class="intro-p">Watch the robot map the pond on its own, or take over: tap anywhere on the pond to send it there, or push the stick (or the arrow keys) in the direction you want it to go. The colours show the current: blue is slow, orange is fast.</p>
+    <div class="hs rv" id="sim">
+      <div class="hs-stage" id="hsStage" tabindex="0" role="application" aria-label="Pond simulator. Tap the pond to send the robot there, or use the arrow keys or the stick to drive it.">
+        <canvas id="hsCv"></canvas>
+        <span class="hs-tag" id="hsTag">Auto demo</span>
+      </div>
+      <div class="hs-side">
+        <div class="lcd" aria-live="off"><div id="lcd1">DEPTH  --.-- m</div><div id="lcd2">FLOW   -.-- m/s</div><div class="st" id="lcd3">READY</div></div>
+        <div class="hs-legend"><span>Slow</span><i></i><span>Fast current</span></div>
+        <div class="pad" id="hsPad" role="group" aria-label="Joystick. Drag to steer, or use the arrow keys on the pond." ><i id="hsKnob"></i></div>
+      </div>
+      <p class="hs-note">A simulation to show how the real robot works, not measured data. The simulation runs about three times faster than real time. The real prototype has an ESP32, two DC motors with differential steering (about 0.22 m/s), a flow sensor and a fish finder, and cost RM 383.56. It was tested in a lab tank, a pool and a lake.</p>
+    </div>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">04 · Photos</p>
+    <h2 class="rv">Built, tested and shown.</h2>
+    
+    <div class="gal rv">
+      <div class="jr">
+        <figure style="--r:1.333"><img src="img/w/hydro-team-1400.webp" srcset="img/w/hydro-team-800.webp 800w, img/w/hydro-team-1400.webp 1300w" sizes="(max-width: 760px) 100vw, 55vw" width="1300" height="975" loading="lazy" decoding="async" alt="The team at the Electrical Engineering Capstone Showcase holding the robot and poster"><figcaption>With the team at the Electrical Engineering Capstone Showcase, UTM.</figcaption></figure>
+        <figure style="--r:1.333"><img src="img/w/hydro-pool-1400.webp" srcset="img/w/hydro-pool-800.webp 800w, img/w/hydro-pool-1400.webp 1080w" sizes="(max-width: 760px) 100vw, 45vw" width="1080" height="810" loading="lazy" decoding="async" alt="Team members at a pool edge holding the robot and its controller"><figcaption>Testing the robot at the pool.</figcaption></figure>
+      </div>
+      <div class="jr">
+        <figure style="--r:.75"><img src="img/w/hydro-robot-1400.webp" srcset="img/w/hydro-robot-800.webp 800w, img/w/hydro-robot-1400.webp 810w" sizes="(max-width: 760px) 100vw, 30vw" width="810" height="1080" loading="lazy" decoding="async" alt="The red Hydro-Scout robot enclosure and its remote controller on a stone floor"><figcaption>The robot and its remote controller.</figcaption></figure>
+        <figure style="--r:1.01"><img src="img/w/hydro-medal-1400.webp" srcset="img/w/hydro-medal-800.webp 800w, img/w/hydro-medal-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 35vw" width="1000" height="1010" loading="lazy" decoding="async" alt="Theme Award medal for Control and Mechatronics Engineering, EECS 2026"><figcaption>The Theme Award medal.</figcaption></figure>
+        <figure style="--r:.75"><img src="img/w/hydro-build-1400.webp" srcset="img/w/hydro-build-800.webp 800w, img/w/hydro-build-1400.webp 810w" sizes="(max-width: 760px) 100vw, 30vw" width="810" height="1080" loading="lazy" decoding="async" alt="Team members assembling the robot electronics around a table"><figcaption>Assembling the electronics with the team.</figcaption></figure>
+      </div>
+    </div>
+    <div class="next rv"><p>Next: the PLC that keeps floating solar panels level.</p><a class="btn solid" href="fyp.html">Final year project →</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+<script src="assets/hydro.js" defer></script>
+</body>
+</html>

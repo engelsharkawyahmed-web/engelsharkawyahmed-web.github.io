@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating PV stabiliser, virtual commissioning · Ahmed Elsharkawy</title>
+<meta name="description" content="A PLC-based two-axis stabiliser for floating solar panels, commissioned virtually against a Simulink digital twin over secure OPC UA. About 75% less panel tilt and 49% less drive energy in simulation.">
+<meta name="theme-color" content="#062540">
+<link rel="canonical" href="https://engelsharkawyahmed-web.github.io/fyp.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://engelsharkawyahmed-web.github.io/fyp.html">
+<meta property="og:title" content="Floating PV stabiliser, virtual commissioning · Ahmed Elsharkawy">
+<meta property="og:description" content="A PLC-based two-axis stabiliser for floating solar panels, commissioned virtually against a Simulink digital twin over secure OPC UA. About 75% less panel tilt and 49% less drive energy in simulation.">
+<meta property="og:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ahmed Elsharkawy, PLC, HMI and control engineer, with three key results">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://engelsharkawyahmed-web.github.io/img/og-card.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23062540'/%3E%3Cpath d='M12 40q10-12 20 0t20 0' fill='none' stroke='%23F0A315' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M16 24h32' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar" id="bar"></div>
+<header class="nav">
+  <a class="mark" href="index.html#top">Ahmed Elsharkawy</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#experience">Experience</a></li>
+    <li><a href="index.html#skills">Skills</a></li>
+    <li><a href="index.html#about">About</a></li>
+  </ul></nav>
+  <a class="hire" href="index.html#contact">Get in touch</a>
+</header>
+<main id="main">
+<header class="cs-hero">
+  <div class="wrap">
+    <a class="back" href="index.html#work">← All work</a>
+    <p class="status"><i class="led" aria-hidden="true"></i>Final year project · UTM 2026 · Submission pending</p>
+    <h1>Virtual commissioning of a PLC that keeps floating solar panels level</h1>
+    <p class="sum">Floating solar panels tilt with the waves, which changes the light on the modules and loads the structure. I asked whether an industrial PLC can hold such a panel level with a two-axis gimbal, and answered it before any hardware exists, by commissioning the controller against a Simulink digital twin.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo video</a>
+      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
+    </div>
+    <div class="cs-meta"><span>CODESYS V3.5</span><span>IEC 61131-3</span><span>MATLAB/Simulink</span><span>OPC UA</span><span>Python</span><span>WebVisu HMI</span></div>
+  </div>
+</header>
+<section class="readouts" aria-label="Key results"><div class="wrap"><div class="ro"><span class="lbl">Panel tilt</span><span class="val">75<small>% less</small></span><p>RMS, with the real soft PLC in the loop</p></div><div class="ro"><span class="lbl">Drive energy</span><span class="val">49<small>% less</small></span><p>Operating modes against always stabilising</p></div><div class="ro"><span class="lbl">Storm hold</span><span class="val">0.11<small>°</small></span><p>Joint angle in STOW, instead of 16.94°</p></div><div class="ro"><span class="lbl">Robustness</span><span class="val">100<small>/100</small></span><p>Monte Carlo cases with ±30% parameters stayed stable</p></div></div></section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">01 · The problem</p>
+    <h2 class="rv">Waves tilt the panels.</h2>
+    
+    <div class="cs-two">
+      <div class="rv">
+        <p>On a floating PV plant the panels ride on rafts, so every wave tilts them. That changes the irradiance on the modules and keeps loading the mounts. A two-axis gimbal (pitch and roll) can hold a panel level, but only if its controller is fast, safe and runs on hardware a plant would actually use.</p>
+        <p style="margin-top:14px">The question I set: can a standard industrial PLC do this job? And can I prove it before building anything?</p>
+      </div>
+      <figure class="cs-fig rv" style="margin-top:0"><img src="img/w/fpv-system-1400.webp" srcset="img/w/fpv-system-800.webp 800w, img/w/fpv-system-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="949" loading="lazy" decoding="async" alt="Illustration of a floating solar array with an IMU sensor, an active stabilisation module and a PLC control station on shore"><figcaption>Concept art of the system, made for the slides. AI-generated, not a photo of a real plant.</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">02 · The system</p>
+    <h2 class="rv">A digital twin and a real PLC, in one loop.</h2>
+    <p class="intro-p">The twin models the waves, the raft, the joints, the gearboxes, the servo drives and the sensor. The PLC runs the controller, the operating modes, the safety logic and the operator screens, exactly as it would on site.</p>
+    <figure class="cs-fig rv"><img src="img/w/fyp2-architecture-1400.webp" srcset="img/w/fyp2-architecture-800.webp 800w, img/w/fyp2-architecture-1400.webp 1389w" sizes="(max-width: 1200px) 100vw, 1150px" width="1389" height="844" loading="lazy" decoding="async" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI"><figcaption>The Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA. The PLC runs a 10 ms cyclic task.</figcaption></figure>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">03 · What I built</p>
+    <h2 class="rv">Four parts, built and tested together.</h2>
+    
+    <div class="blocks">
+      <div class="blk rv"><p class="k-mono">MATLAB/Simulink</p><h3>Digital twin</h3><p>JONSWAP waves (Hs 0.5 m, Tp 3 s), a slope-following 3 m raft, pitch and roll joints with gearbox stiffness and backlash, servo drives, and an inclination sensor with bias and noise.</p></div>
+      <div class="blk rv"><p class="k-mono">CODESYS V3.5 · IEC 61131-3</p><h3>PLC program</h3><p>A PI controller per axis in Structured Text (Kp 0.35, Ki 13.1, 8 Hz input filter). Latched sensor-fault detection, a safe-state ramp, a communication watchdog, stale-data hold and a joint interlock.</p></div>
+      <div class="blk rv"><p class="k-mono">Ladder logic</p><h3>Operating modes</h3><p>A Ladder layer picks the mode from a sea-state estimate: STABILIZE, ECO HOLD in a calm sea, STOW in a storm or high wind, MAINTENANCE, and E-STOP with a stop, release and reset sequence.</p></div>
+      <div class="blk rv"><p class="k-mono">OPC UA · WebVisu</p><h3>Link and HMI</h3><p>A UDP and Python bridge to the twin, then OPC UA secured with Basic256Sha256 to the soft PLC. A five-page WebVisu HMI with seven test scenarios, each checked by the PLC as PASS or FAIL.</p></div>
+    </div>
+    <figure class="cs-fig rv"><img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 1200px) 100vw, 1150px" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the digital twin"><figcaption>The control room used for the demo video: the WebVisu HMI beside a live 3-D view of the twin.</figcaption></figure>
+    <p class="rv" style="margin-top:18px;color:var(--mute);max-width:46em">Every value a datasheet can give comes from a selected product: WITTENSTEIN SP+ 140 and SP+ 100 gearboxes, Schneider BMH servo motors with Lexium 32 drives, a SICK TMM88D inclination sensor and a Sharp NU-JD550 module. The inertia comes from a CAD model of the mechanism, with a ±20° range on both axes.</p>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">04 · Results</p>
+    <h2 class="rv">What the soft PLC achieved in simulation.</h2>
+    
+    <div class="cs-two">
+      <figure class="cs-fig rv" style="margin-top:0"><img src="img/w/fyp2-tilt-1400.webp" srcset="img/w/fyp2-tilt-800.webp 800w, img/w/fyp2-tilt-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="784" loading="lazy" decoding="async" alt="Panel tilt over time with and without the PLC controller"><figcaption>Panel tilt with and without control in a nominal sea.</figcaption></figure>
+      <dl class="res wide rv" style="margin-top:0">
+          <div><dt>PLC vs Simulink</dt><dd class="v">8.5e-6°</dd><dd class="n">Largest difference over 3,000 steps, from REAL32 rounding</dd></div>
+          <div><dt>Safety logic</dt><dd class="v">10/10 · 6/6</dd><dd class="n">Safety and watchdog checks passed; mode logic 17 of 17 steps</dd></div>
+          <div><dt>Tilt, real PLC</dt><dd class="v">75.1% · 74.8%</dd><dd class="n">Pitch and roll RMS reduction over 600 s (twin alone: 76.5% and 76.3%)</dd></div>
+          <div><dt>24 sea states</dt><dd class="v">11.9–73.9%</dd><dd class="n">Reduction range; no case diverged</dd></div>
+          <div><dt>Delay margin</dt><dd class="v">72 ms</dd><dd class="n">The link adds about 19 ms; 50 ms of delay costs about 1.5 points</dd></div>
+          <div><dt>Scenarios</dt><dd class="v">0.7 s</dd><dd class="n">Typhoon and IMU fault reactions on the real PLC; all six scenarios reached the expected state</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">05 · Problems I solved</p>
+    <h2 class="rv">Two faults found by testing, and how I fixed them.</h2>
+    
+    <article class="story rv"><h3>A calm-sea test that failed under load</h3><dl><dt>Symptom</dt><dd>The Calm sea scenario did not reach ECO HOLD while the screen was being recorded.</dd><dt>Cause</dt><dd>The bridge log showed no link stall. The extra latency caused short 2 Hz oscillation bursts, and the sea-state estimate counted them as waves.</dd><dt>Fix</dt><dd>A 1 Hz two-stage low-pass filter in front of the RMS only. The control law stayed the same.</dd><dt>Check</dt><dd>Checked offline on the failed log first (ECO HOLD after 130 s), then live: PASS in 157 s under recording load, and 145 s right after a Typhoon.</dd></dl></article>
+    <article class="story rv"><h3>A run-away during a mode change</h3><dl><dt>Symptom</dt><dd>During an oscillation, STOW started at high command speed, and the unlimited park path drove the command to −32.8°.</dd><dt>Cause</dt><dd>The park path had no speed limit.</dd><dt>Fix</dt><dd>A joint interlock and a limited park speed.</dd></dl></article>
+  </div>
+</section>
+<section class="cs-sec">
+  <div class="wrap">
+    <p class="k-mono rv">06 · Limits and next steps</p>
+    <h2 class="rv">What this does not prove yet.</h2>
+    
+    <ul class="lim rv">
+      <li>No hardware yet: damping, servo lag and IMU delay are assumed, and the wave model has no hydrodynamics.</li>
+      <li>CODESYS Control Win is soft real-time, so a loaded host PC adds latency.</li>
+      <li>The mode hand-over torque reached 547 N m against a 583 N m gearbox rating, a 6% margin.</li>
+      <li>After a 0.3 s link stall the pitch torque exceeded the rating in 7 to 8 of 12 cases. A recovery limiter reduced the peaks, and drive torque limits are required.</li>
+      <li>The next step is a hardware test of the same PLC program.</li>
+    </ul>
+    <div class="next rv"><p>Next project: a flood robot for Bomba Malaysia.</p><a class="btn solid" href="hydro.html">Hydro-Scout →</a></div>
+  </div>
+</section>
+</main>
+<footer class="foot"><div class="wrap">
+  <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
+  <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
