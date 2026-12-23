@@ -591,3 +591,5 @@ svg.ic,svg.lg-ic{max-width:24px;max-height:24px}
 .also-by .btn{flex:1 1 auto;justify-content:center;min-height:44px;padding:8px 14px;font-size:15px}
 .panel .addr{display:block;margin:12px 16px 0;text-align:center}
 @media (max-width:400px){.pick{grid-template-columns:76px minmax(0,1fr);gap:14px}.knob{width:76px;height:76px}.knob::before{height:42px;width:14px;margin-left:-7px}}
+.gal-h{font-size:24px;font-weight:700;line-height:1.2;margin-bottom:4px}
+#solar{scroll-margin-top:110px}
