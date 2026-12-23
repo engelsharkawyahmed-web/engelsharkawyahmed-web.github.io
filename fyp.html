@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261222c">
+<link rel="stylesheet" href="assets/site.css?v=20261224a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,12 +44,12 @@
     <a class="back" href="projects.html">← All projects</a>
     <p class="status"><i class="led" aria-hidden="true"></i>Final year project · UTM 2026 · Submission pending</p>
     <h1>Virtual commissioning of a PLC that keeps floating solar panels level</h1>
-    <p class="sum">Floating solar panels tilt with the waves, which changes the light on the modules and loads the structure. I asked whether an industrial PLC can hold such a panel level with a two-axis gimbal, and answered it before any hardware exists, by commissioning the controller against a Simulink digital twin.</p>
+    <p class="sum">Floating solar panels tilt with the waves. That changes the light on the modules and keeps loading the structure. I wanted to know if an industrial PLC can hold a panel level with a two-axis gimbal, so I commissioned the controller against a Simulink digital twin before building any hardware.</p>
     <div class="cta">
       <a class="btn solid" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo video</a>
       <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
     </div>
-    <div class="cs-meta"><span>CODESYS V3.5</span><span>IEC 61131-3</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261222c#logo-mathworks"/></svg>MATLAB/Simulink</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261222c#logo-python"/></svg>Python</span><span>WebVisu HMI</span></div>
+    <div class="cs-meta"><span>CODESYS V3.5</span><span>IEC 61131-3</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224a#logo-mathworks"/></svg>MATLAB/Simulink</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224a#logo-python"/></svg>Python</span><span>WebVisu HMI</span></div>
   </div>
 </header>
 <section class="readouts" aria-label="Key results"><div class="wrap"><div class="ro"><span class="lbl">Panel tilt</span><span class="val">75<small>% less</small></span><p>RMS, with the real soft PLC in the loop</p></div><div class="ro"><span class="lbl">Drive energy</span><span class="val">49<small>% less</small></span><p>Operating modes against always stabilising</p></div><div class="ro"><span class="lbl">Storm hold</span><span class="val">0.11<small>°</small></span><p>Joint angle in STOW, instead of 16.94°</p></div><div class="ro"><span class="lbl">Robustness</span><span class="val">100<small>/100</small></span><p>Monte Carlo cases with ±30% parameters stayed stable</p></div></div></section>
@@ -60,8 +60,8 @@
     
     <div class="cs-two">
       <div class="rv">
-        <p>On a floating PV plant the panels ride on rafts, so every wave tilts them. That changes the irradiance on the modules and keeps loading the mounts. A two-axis gimbal (pitch and roll) can hold a panel level, but only if its controller is fast, safe and runs on hardware a plant would actually use.</p>
-        <p style="margin-top:14px">The question I set: can a standard industrial PLC do this job? And can I prove it before building anything?</p>
+        <p>On a floating PV plant the panels ride on rafts, so every wave tilts them. That changes the irradiance on the modules and keeps loading the mounts. A two-axis gimbal (pitch and roll) can hold a panel level. For a real plant, its controller has to react fast, fail safely and run on standard industrial hardware.</p>
+        <p style="margin-top:14px">So I set two questions. Can a standard industrial PLC do this job, and can I show that before building anything?</p>
       </div>
       <figure class="cs-fig rv" style="margin-top:0"><img src="img/w/fpv-system-1400.webp" srcset="img/w/fpv-system-800.webp 800w, img/w/fpv-system-1400.webp 1400w" sizes="(max-width: 900px) 100vw, 55vw" width="1600" height="949" loading="lazy" decoding="async" alt="Illustration of a floating solar array with an IMU sensor, an active stabilisation module and a PLC control station on shore"><figcaption>Concept art of the system, made for the slides. AI-generated, not a photo of a real plant.</figcaption></figure>
     </div>
@@ -71,7 +71,7 @@
   <div class="wrap">
     <div class="rv"><svg class="rung" width="200" height="24" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k-mono">02 · The system</p></div>
     <h2 class="rv">A digital twin and a real PLC, in one loop.</h2>
-    <p class="intro-p">The twin models the waves, the raft, the joints, the gearboxes, the servo drives and the sensor. The PLC runs the controller, the operating modes, the safety logic and the operator screens, exactly as it would on site.</p>
+    <p class="intro-p">The twin models the waves, the raft, the joints, the gearboxes, the servo drives and the sensor. The PLC runs the controller, the operating modes, the safety logic and the operator screens, the same program that would run on site.</p>
     <figure class="cs-fig rv"><img src="img/w/fyp2-architecture-1400.webp" srcset="img/w/fyp2-architecture-800.webp 800w, img/w/fyp2-architecture-1400.webp 1389w" sizes="(max-width: 1200px) 100vw, 1150px" width="1389" height="844" loading="lazy" decoding="async" alt="System architecture: the Simulink digital twin connected to the CODESYS soft PLC through a Python bridge and OPC UA, with the operator HMI"><figcaption>The Simulink twin and the CODESYS soft PLC run in closed loop, linked by a Python bridge and secure OPC UA. The PLC runs a 10 ms cyclic task.</figcaption></figure>
   </div>
 </section>
@@ -81,10 +81,10 @@
     <h2 class="rv">Four parts, built and tested together.</h2>
     
     <div class="blocks">
-      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261222c#twin"/></svg></span><p class="k-mono">MATLAB/Simulink</p><h3>Digital twin</h3><p>JONSWAP waves (Hs 0.5 m, Tp 3 s), a slope-following 3 m raft, pitch and roll joints with gearbox stiffness and backlash, servo drives, and an inclination sensor with bias and noise.</p></div>
-      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261222c#plc"/></svg></span><p class="k-mono">CODESYS V3.5 · IEC 61131-3</p><h3>PLC program</h3><p>A PI controller per axis in Structured Text (Kp 0.35, Ki 13.1, 8 Hz input filter). Latched sensor-fault detection, a safe-state ramp, a communication watchdog, stale-data hold and a joint interlock.</p></div>
-      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261222c#control"/></svg></span><p class="k-mono">Ladder logic</p><h3>Operating modes</h3><p>A Ladder layer picks the mode from a sea-state estimate: STABILIZE, ECO HOLD in a calm sea, STOW in a storm or high wind, MAINTENANCE, and E-STOP with a stop, release and reset sequence.</p></div>
-      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261222c#lock"/></svg></span><p class="k-mono">OPC UA · WebVisu</p><h3>Link and HMI</h3><p>A UDP and Python bridge to the twin, then OPC UA secured with Basic256Sha256 to the soft PLC. A five-page WebVisu HMI with seven test scenarios, each checked by the PLC as PASS or FAIL.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224a#twin"/></svg></span><p class="k-mono">MATLAB/Simulink</p><h3>Digital twin</h3><p>JONSWAP waves (Hs 0.5 m, Tp 3 s), a slope-following 3 m raft, pitch and roll joints with gearbox stiffness and backlash, servo drives, and an inclination sensor with bias and noise.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224a#plc"/></svg></span><p class="k-mono">CODESYS V3.5 · IEC 61131-3</p><h3>PLC program</h3><p>A PI controller per axis in Structured Text (Kp 0.35, Ki 13.1, 8 Hz input filter). Latched sensor-fault detection, a safe-state ramp, a communication watchdog, stale-data hold and a joint interlock.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224a#control"/></svg></span><p class="k-mono">Ladder logic</p><h3>Operating modes</h3><p>A Ladder layer picks the mode from a sea-state estimate: STABILIZE, ECO HOLD in a calm sea, STOW in a storm or high wind, MAINTENANCE, and E-STOP with a stop, release and reset sequence.</p></div>
+      <div class="blk rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224a#lock"/></svg></span><p class="k-mono">OPC UA · WebVisu</p><h3>Link and HMI</h3><p>A UDP and Python bridge to the twin, then OPC UA secured with Basic256Sha256 to the soft PLC. A five-page WebVisu HMI with seven test scenarios, each checked by the PLC as PASS or FAIL.</p></div>
     </div>
     <figure class="cs-fig rv"><img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 1200px) 100vw, 1150px" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the digital twin"><figcaption>The control room used for the demo video: the WebVisu HMI beside a live 3-D view of the twin.</figcaption></figure>
     <p class="rv" style="margin-top:18px;color:var(--mute);max-width:46em">Every value a datasheet can give comes from a selected product: WITTENSTEIN SP+ 140 and SP+ 100 gearboxes, Schneider BMH servo motors with Lexium 32 drives, a SICK TMM88D inclination sensor and a Sharp NU-JD550 module. The inertia comes from a CAD model of the mechanism, with a ±20° range on both axes.</p>
@@ -138,7 +138,7 @@
     <div>
       <p class="k-mono" style="color:var(--soft)">Contact</p>
       <h2 style="margin-top:12px">Open to automation and control roles from March 2027.</h2>
-      <p>Full-time, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Roles in automation, control, PLC, mechatronics and renewable energy. Recommendation letters are available on request.</p>
+      <p>I'm looking for a full-time job in automation, control or PLC work, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Mechatronics and renewable energy roles interest me too. Recommendation letters are available on request.</p>
     </div>
     <div class="box">
       <a class="btn solid" data-mail href="#contact"><span>Email me</span><span aria-hidden="true">→</span></a>
@@ -153,6 +153,6 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261222c" defer></script>
+<script src="assets/site.js?v=20261224a" defer></script>
 </body>
 </html>
