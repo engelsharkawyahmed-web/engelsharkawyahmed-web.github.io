@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224f">
+<link rel="stylesheet" href="assets/site.css?v=20261224g">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -95,6 +95,12 @@
       <p>Waves tilt floating solar panels. For my final year project I programmed a two-axis controller in CODESYS to hold the panel level. I tested it on a soft PLC connected to a Simulink model of the waves, the raft and the drives.</p>
     </div>
     <a class="shot" href="fyp.html"><img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 1200px) 100vw, 1150px" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the solar raft"></a>
+    <ol class="chain" aria-label="Software in the test setup, from the model to the PLC">
+      <li><svg class="lg-ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#logo-mathworks"/></svg><b>MATLAB/Simulink</b><span>Model of the waves and raft</span></li>
+      <li><svg class="lg-ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#logo-python"/></svg><b>Python</b><span>Bridge to the model</span></li>
+      <li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#network"/></svg><b>OPC UA</b><span>Secure link to the PLC</span></li>
+      <li><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#plc"/></svg><b>CODESYS</b><span>PLC program and HMI</span></li>
+    </ol>
     <dl class="nums three">
       <div><dt>Lower panel tilt (RMS), with the soft PLC in the loop</dt><dd>75%</dd></div>
       <div><dt>Lower drive energy with operating modes, compared with always stabilising</dt><dd>49%</dd></div>
@@ -137,11 +143,11 @@
   <div class="wrap duo tools2">
     <h2>What I work with</h2>
     <dl class="kit">
-          <div><dt>PLC</dt><dd>CODESYS, Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text</dd></div>
-          <div><dt>HMI</dt><dd>InoTouchPad, NB-Designer, CODESYS WebVisu</dd></div>
-          <div><dt>Motion</dt><dd>Servo and stepper setup, homing, pneumatics, sensors</dd></div>
-          <div><dt>Networks</dt><dd>OPC UA, Modbus TCP, UDP</dd></div>
-          <div><dt>Modelling</dt><dd>MATLAB/Simulink, PID tuning, digital twins, Python</dd></div>
+          <div><dt><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#plc"/></svg>PLC</dt><dd>CODESYS, Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text</dd></div>
+          <div><dt><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#hmi"/></svg>HMI</dt><dd>InoTouchPad, NB-Designer, CODESYS WebVisu</dd></div>
+          <div><dt><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#motion"/></svg>Motion</dt><dd>Servo and stepper setup, homing, pneumatics, sensors</dd></div>
+          <div><dt><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#network"/></svg>Networks</dt><dd>OPC UA, Modbus TCP, UDP</dd></div>
+          <div><dt><svg class="ic" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224g#control"/></svg>Modelling</dt><dd>MATLAB/Simulink, PID tuning, digital twins, Python</dd></div>
         </dl>
   </div>
 </section>
@@ -167,7 +173,7 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261224f" defer></script>
-<script src="assets/hero.js?v=20261224f" defer></script>
+<script src="assets/site.js?v=20261224g" defer></script>
+<script src="assets/hero.js?v=20261224g" defer></script>
 </body>
 </html>

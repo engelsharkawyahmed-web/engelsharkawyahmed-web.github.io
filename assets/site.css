@@ -456,3 +456,15 @@ svg.ic,svg.lg-ic{max-width:24px;max-height:24px}
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){#work .shot{animation:open linear both;animation-timeline:view();animation-range:entry 0% cover 40%}@keyframes open{from{clip-path:inset(12% 14% round 28px)}to{clip-path:inset(0 round 18px)}}}}
 .tools2{align-items:start;margin-top:0}.tools2 .kit{margin:0}
 #about+.work{padding-top:88px}
+/* software in the final year project, in the order the signal travels */
+.chain{list-style:none;margin:32px 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.chain li{position:relative;padding:0 20px 0 0}
+.chain svg{display:block;width:26px;height:26px;max-width:none;max-height:none;margin-bottom:12px;color:var(--steel)}
+/* the wire runs from each mark to the next one */
+.chain li:not(:last-child)::after{content:"";position:absolute;left:40px;right:14px;top:12px;height:2px;background:var(--rule)}
+.chain b{display:block;font-weight:600}
+.chain span{display:block;font-size:15px;line-height:1.45;color:var(--mute)}
+.kit dt{display:flex;align-items:flex-start;gap:10px}
+.kit dt svg{flex:none;margin-top:3px;color:var(--steel)}
+.kit div{grid-template-columns:8.5em minmax(0,1fr)}
+@media (max-width:640px){.chain{grid-template-columns:1fr;gap:18px}.chain li{padding:0 0 0 44px;min-height:46px}.chain svg{position:absolute;left:0;top:2px;margin:0}.chain li:not(:last-child)::after{left:12px;right:auto;top:36px;bottom:-14px;width:2px;height:auto}.kit div{grid-template-columns:minmax(0,1fr);gap:4px}.kit dd{padding-left:32px}}
