@@ -5,7 +5,7 @@
   var D=Math.PI/180;
   /* simulation: the same calm scene as before, in the new colours */
   var cv=document.getElementById('sea'),ctx=cv.getContext('2d'),W=0,H=0;
-  var control=true,amp=1,ampT=1,pa=0,visible=true,tilt=null,tiltS=0;
+  var control=true,amp=1,ampT=1,pa=0,visible=true,tilt=null,tiltS=0,lean1=0;
   var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),h1=document.getElementById('hl1'),h2=document.getElementById('hl2');
   var bOn=document.getElementById('bOn'),bOff=document.getElementById('bOff'),bTilt=document.getElementById('bTilt');
   function setCtl(on){control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);still()}
@@ -48,16 +48,6 @@
     var haze=ctx.createRadialGradient(cx,wl,0,cx,wl,W*.5);
     haze.addColorStop(0,'rgba(240,163,21,.22)');haze.addColorStop(.45,'rgba(218,109,9,.06)');haze.addColorStop(1,'rgba(218,109,9,0)');
     ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
-
-    /* the rest of the farm, far away: no controller, so these panels roll with the water */
-    var n=wide?9:5;
-    for(var q=0;q<n;q++){
-      var fx=W*(q+.5)/n+(q%2?18:-14),fs=.1+.035*(q%3),fa=lean+(reduce?.12:roll(t*1.15+q*1.9)*1.25);
-      ctx.save();ctx.translate(fx,wl-3+(reduce?0:Math.sin(t*1.7+q)*1.2));ctx.rotate(fa);ctx.globalAlpha=.5;
-      ctx.fillStyle='#8FB3C6';ctx.fillRect(-hw*fs,-hh*fs,2*hw*fs,hh*fs*1.6);
-      ctx.fillRect(-1,-post*fs-hh*fs,2,post*fs);ctx.fillStyle='#C9D9E3';ctx.fillRect(-hw*fs*1.15,-post*fs-hh*fs-3,2.3*hw*fs,3);
-      ctx.restore();
-    }
 
     /* the level line the controller works to */
     var py0=wl-hh*.4-post;
@@ -118,8 +108,9 @@
     var fg=ctx.createLinearGradient(0,wl,0,H);fg.addColorStop(0,'rgba(21,68,102,.55)');fg.addColorStop(1,'rgba(6,37,64,.96)');
     water(hh*.7,40,.6,fg,'rgba(254,246,231,.14)');
 
-    /* the headline is part of the scene: line one rides the raft, line two follows the panel */
-    if(h1&&!reduce){h1.style.transform='translateY('+(bob*.8).toFixed(2)+'px) rotate('+(th*.32).toFixed(4)+'rad)';h2.style.transform='rotate('+(pa*.32).toFixed(4)+'rad)'}
+    /* the headline is level while the controller is on, and leans with the panel when it is off */
+    lean1+=((control?0:pa*.22)-lean1)*(reduce?1:.08);
+    if(h1){var tr='rotate('+lean1.toFixed(4)+'rad)';h1.style.transform=tr;h2.style.transform=tr}
     var deg=function(r){var v=r/D;return(v>=0?'+':'')+v.toFixed(1)+'°'};
     rH.textContent=deg(th);rP.textContent=deg(pa);
   }
