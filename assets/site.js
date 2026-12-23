@@ -40,7 +40,22 @@
   var cb=document.getElementById('copy'),addr=document.getElementById('addr');
   var mail=['ahmedalsharkawy26523','gmail.com'].join('@');
   if(addr)addr.textContent=mail;
-  document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+mail+'?subject=Automation%20engineer%20role'});
+  /* contact panel: the selector picks a ready message, and the button opens it in the visitor's mail app */
+  var MSG={
+    job:['Automation role','Hi Ahmed, we have an opening for an automation or control role and would like to talk to you.','Company:\nLocation:\nStart date:'],
+    talk:['Interview invitation','Hi Ahmed, we would like to invite you to an interview.','Company and role:\nDate and time:\nOn-site or online:'],
+    ask:['Question about your work','Hi Ahmed, I have a question about one of your projects.','Project:\nQuestion:']
+  };
+  var panel=document.getElementById('panel');
+  function choose(k){
+    var m=MSG[k];
+    document.querySelectorAll('[data-mail]').forEach(function(a){a.href='mailto:'+mail+'?subject='+encodeURIComponent(m[0])+'&body='+encodeURIComponent((m[1]+'\n\n'+m[2]+'\n').replace(/\n/g,'\r\n'))});
+    if(!panel)return;
+    document.getElementById('mSub').textContent=m[0];document.getElementById('mTxt').textContent=m[1];
+    panel.querySelectorAll('[data-k]').forEach(function(b,i){var on=b.dataset.k===k;b.setAttribute('aria-pressed',on);if(on)panel.querySelector('.pick').style.setProperty('--turn',i-1)});
+  }
+  choose('job');
+  if(panel)panel.addEventListener('click',function(e){var b=e.target.closest('[data-k]');if(b)choose(b.dataset.k)});
   if(cb){var cl=cb.querySelector('span');cb.addEventListener('click',function(){
     try{navigator.clipboard.writeText(mail).then(function(){cl.textContent='Copied'},function(){cl.textContent='Select the address below'})}catch(e){cl.textContent='Select the address below'}
   })}

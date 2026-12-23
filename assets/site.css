@@ -570,3 +570,24 @@ svg.ic,svg.lg-ic{max-width:24px;max-height:24px}
 .desk button{min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1.5px solid rgba(254,246,231,.4);background:rgba(6,37,64,.7);color:var(--cream);font:600 15px var(--f-body);cursor:pointer}
 .desk button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:var(--deep)}
 .desk p{color:#DCE6EC;font-size:15px;margin-left:6px}
+
+/* contact: a small control panel with a three-position selector */
+.contact .wrap{align-items:center}
+.panel{grid-area:auto;width:100%;padding-bottom:16px}
+.panel .hmi-bar{font:600 15px var(--f-body);letter-spacing:0;text-transform:none;color:var(--cream)}
+.pick{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;padding:20px 18px 16px}
+.knob{position:relative;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#2A7399,#154466 60%,#0B2E4A);border:3px solid rgba(254,246,231,.25);transform:rotate(calc(90deg + var(--turn)*38deg))}
+.knob::before{content:"";position:absolute;left:50%;top:5px;width:16px;height:52px;margin-left:-8px;border-radius:8px;background:var(--amber)}
+@media (prefers-reduced-motion:no-preference){.knob{transition:transform .35s cubic-bezier(.3,1.3,.5,1)}}
+.pick [role=group]{display:grid;gap:6px}
+.pick button{min-height:44px;padding:0 16px;text-align:left;border:1px solid transparent;border-radius:var(--r-sm);background:none;color:var(--soft);font:600 16px var(--f-body);cursor:pointer}
+.pick button:hover{color:var(--cream);border-color:var(--line)}
+.pick button[aria-pressed="true"]{color:var(--deep);background:var(--cream)}
+.draft{margin:0 16px 14px;padding:14px 16px;border-radius:var(--r-sm);background:rgba(254,246,231,.07);min-height:112px}
+.draft b{font-weight:600}
+.contact .draft p{margin-top:4px;font-size:15.5px;line-height:1.5}
+.panel>.btn{display:flex;justify-content:center;margin:0 16px}
+.also-by{display:flex;flex-wrap:wrap;gap:8px;margin:10px 16px 0}
+.also-by .btn{flex:1 1 auto;justify-content:center;min-height:44px;padding:8px 14px;font-size:15px}
+.panel .addr{display:block;margin:12px 16px 0;text-align:center}
+@media (max-width:400px){.pick{grid-template-columns:76px minmax(0,1fr);gap:14px}.knob{width:76px;height:76px}.knob::before{height:42px;width:14px;margin-left:-7px}}
