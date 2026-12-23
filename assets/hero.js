@@ -3,18 +3,19 @@
   var cv0=document.getElementById('sea');if(!cv0)return;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var D=Math.PI/180;
-  /* simulation: the same calm scene as before, in the new colours */
   var cv=document.getElementById('sea'),ctx=cv.getContext('2d'),W=0,H=0;
-  var control=true,amp=1,ampT=1,pa=0,visible=true,tilt=null,tiltS=0,lean1=0;
-  var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),h1=document.getElementById('hl1'),h2=document.getElementById('hl2');
+  var control=true,amp=1,ampT=1,pa=0,visible=true,tilt=null,tiltS=0;
+  var tc=document.getElementById('trend'),tx=tc.getContext('2d'),TW=0,TH=0,hist=[],before=true,SPAN=12;
+  var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),tMode=document.getElementById('tMode'),h1=document.getElementById('hl1'),h2=document.getElementById('hl2');
   var bOn=document.getElementById('bOn'),bOff=document.getElementById('bOff'),bTilt=document.getElementById('bTilt');
-  function setCtl(on){control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);still()}
+  function setCtl(on){if(on!==control)before=control;control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);tMode.innerHTML='Mode <b>'+(on?'Stabilize':'Manual')+'</b>';tMode.className='tag'+(on?'':' warn');still()}
   bOn.onclick=function(){setCtl(true)};bOff.onclick=function(){setCtl(false)};
-  function size(){var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+  function size(){var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    r=tc.getBoundingClientRect();TW=r.width;TH=r.height;tc.width=Math.round(TW*dpr);tc.height=Math.round(TH*dpr);tx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',function(){size();still()});
   cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();ampT=.5+1.1*((e.clientX-r.left)/r.width)});
   cv.addEventListener('pointerleave',function(){ampT=1});
-  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv);
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv.closest('section'));
 
   /* optional phone tilt: the water leans with the phone, at most 15 degrees, smoothed */
   if(window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches)bTilt.classList.add('show');
@@ -27,17 +28,18 @@
   };
 
   function roll(t){return amp*(.16*Math.sin(t*1.1)+.07*Math.sin(t*2.3+1)+.03*Math.sin(t*3.7+2))}
-  function surfY(x,t){return amp*(9*Math.sin(x/88+t*1.3)+3.5*Math.sin(x/31-t*2))}
+  function surfY(x,t){return amp*(7*Math.sin(x/46+t*1.6)+3.5*Math.sin(x/19-t*2.4))}
   function draw(t){
     amp+=(ampT-amp)*.05;
     tiltS+=((tilt||0)-tiltS)*(reduce?1:.06);
     var lean=tilt===null?0:tiltS;
-    var th=lean+(reduce?.1:roll(t)*(tilt===null?1:.5));
+    var th=lean+roll(t)*(tilt===null?1:.5);
     /* with control on, keep 25% of the hull roll: the simulated 75% reduction */
     var target=control?th*.25:th;
+    if(!hist.length)pa=target;
     pa+=(target-pa)*(reduce?1:.12);
     ctx.clearRect(0,0,W,H);
-    var wide=W>960,wl=H*(wide?.77:.72),cx=W*(wide?.73:.5),hw=wide?Math.min(W*.13,210):Math.min(W*.26,150),hh=hw*.19,post=hw*.62,R=W*1.2;
+    var wl=H*.66,cx=W*.5,hw=Math.min(W*.22,140),hh=Math.max(14,H*.07),post=H*.23,R=W;
     /* how level the panel is: 1 when flat, 0 at about 11 degrees */
     var lvl=1-Math.min(Math.abs(pa)/.2,1);
 
@@ -45,14 +47,20 @@
     var sky=ctx.createLinearGradient(0,0,0,wl);
     sky.addColorStop(0,'#062540');sky.addColorStop(.7,'#154466');sky.addColorStop(1,'#216083');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-    var haze=ctx.createRadialGradient(cx,wl,0,cx,wl,W*.5);
+    var haze=ctx.createRadialGradient(W*.62,wl,0,W*.62,wl,W*.6);
     haze.addColorStop(0,'rgba(240,163,21,.22)');haze.addColorStop(.45,'rgba(218,109,9,.06)');haze.addColorStop(1,'rgba(218,109,9,0)');
     ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
 
-    /* the level line the controller works to */
+    /* dotted grid, like an HMI canvas */
+    ctx.fillStyle='rgba(254,246,231,.08)';
+    for(var gx=12;gx<W;gx+=24)for(var gy=12;gy<wl;gy+=24)ctx.fillRect(gx,gy,1.2,1.2);
+
+    /* level reference with a small label */
     var py0=wl-hh*.4-post;
-    ctx.setLineDash([3,7]);ctx.strokeStyle='rgba(240,163,21,.5)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(cx-hw*1.7,py0);ctx.lineTo(cx+hw*1.7,py0);ctx.stroke();ctx.setLineDash([]);
+    ctx.setLineDash([3,5]);ctx.strokeStyle='rgba(240,163,21,.55)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,py0);ctx.lineTo(W,py0);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='500 10px "JetBrains Mono",monospace';ctx.fillStyle='rgba(240,163,21,.75)';ctx.textAlign='right';
+    ctx.fillText('LEVEL 0°',W-10,py0-6);ctx.textAlign='left';
 
     function water(off,ph,a,fill,crest){
       ctx.save();ctx.translate(cx,wl);ctx.rotate(lean);ctx.beginPath();ctx.moveTo(-R,H);
@@ -108,14 +116,36 @@
     var fg=ctx.createLinearGradient(0,wl,0,H);fg.addColorStop(0,'rgba(21,68,102,.55)');fg.addColorStop(1,'rgba(6,37,64,.96)');
     water(hh*.7,40,.6,fg,'rgba(254,246,231,.14)');
 
-    /* the headline is level while the controller is on, and leans with the panel when it is off */
-    lean1+=((control?0:pa*.22)-lean1)*(reduce?1:.08);
-    if(h1){var tr='rotate('+lean1.toFixed(4)+'rad)';h1.style.transform=tr;h2.style.transform=tr}
+    /* vignette */
+    var vg=ctx.createRadialGradient(cx,H*.5,Math.min(W,H)*.35,cx,H*.5,Math.max(W,H)*.75);
+    vg.addColorStop(0,'rgba(3,18,32,0)');vg.addColorStop(1,'rgba(3,18,32,.45)');
+    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
     var deg=function(r){var v=r/D;return(v>=0?'+':'')+v.toFixed(1)+'°'};
     rH.textContent=deg(th);rP.textContent=deg(pa);
+    /* the headline is part of the scene: line one rolls with the raft, line two with the panel */
+    h1.style.transform=lean2(th);h2.style.transform=lean2(pa);
+    trend(t,th);
   }
-  function frame(ts){if(visible)draw(ts/1000);if(!reduce)requestAnimationFrame(frame)}
+  function lean2(r){return 'rotate('+Math.max(-.045,Math.min(.045,r*.2)).toFixed(4)+'rad)'}
+
+  /* trend of the last 12 seconds: raft in cream, panel in amber */
+  function past(t){
+    hist=[];
+    for(var s=t-SPAN;s<t;s+=.05){var on=reduce&&s<t-SPAN*.5?before:control,r=roll(s);hist.push([s,r,on?r*.25:r])}
+  }
+  function trend(t,th){
+    if(reduce||!hist.length||t-hist[hist.length-1][0]>.5)past(t);
+    hist.push([t,th,pa]);while(hist[0][0]<t-SPAN)hist.shift();
+    tx.clearRect(0,0,TW,TH);
+    tx.strokeStyle='rgba(254,246,231,.16)';tx.lineWidth=1;tx.beginPath();tx.moveTo(0,TH/2);tx.lineTo(TW,TH/2);tx.stroke();
+    [['rgba(254,246,231,.7)',1,1.4],['#F0A315',2,2.2]].forEach(function(l){
+      tx.strokeStyle=l[0];tx.lineWidth=l[2];tx.lineJoin='round';tx.beginPath();
+      hist.forEach(function(p,i){var x=TW*(1-(t-p[0])/SPAN),y=TH/2-Math.max(-1,Math.min(1,p[l[1]]/.42))*(TH/2-5);i?tx.lineTo(x,y):tx.moveTo(x,y)});
+      tx.stroke();
+    });
+  }
+  function frame(ts){if(visible)draw(reduce?1:ts/1000);if(!reduce)requestAnimationFrame(frame)}
   /* with reduced motion the scene is drawn on demand, not animated */
-  function still(){if(reduce)draw(0)}
+  function still(){if(reduce)draw(1)}
   requestAnimationFrame(frame);
 })();

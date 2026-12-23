@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224e">
+<link rel="stylesheet" href="assets/site.css?v=20261224f">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -41,25 +41,36 @@
 </header>
 <main id="main">
 <span id="top"></span>
-<section class="sea" id="stage">
-  <canvas id="sea" role="img" aria-label="A raft rolls on gentle waves. With the controller on, its solar panel stays close to level."></canvas>
+<section class="hero op">
   <div class="wrap">
-    <h1><span id="hl1">Waves move the raft.</span> <span id="hl2">My PLC keeps the panel level.</span></h1>
-    <p class="lede">I'm <b>Ahmed Elsharkawy</b>, a final-year Mechatronics student at Universiti Teknologi Malaysia. I program PLCs and HMIs, and I'm looking for an automation role from March 2027.</p>
-    <div class="cta">
-      <a class="btn solid" href="#work">See my projects</a>
-      <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
-    </div>
-    <div class="helm">
-      <div class="seg" role="group" aria-label="Controller">
-        <button type="button" id="bOn" aria-pressed="true">Controller on</button>
-        <button type="button" id="bOff" aria-pressed="false">Off</button>
+    <div class="pitch">
+      <h1><span id="hl1">Waves move the raft.</span> <span id="hl2">My PLC keeps <br>the panel level.</span></h1>
+      <p class="lede">I'm <b>Ahmed Elsharkawy</b>, a final-year Mechatronics student at Universiti Teknologi Malaysia. I program <b>PLCs and HMIs</b>, and I'm looking for an automation role from March 2027.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">See my projects</a>
+        <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
       </div>
-      <p>Raft <b id="rHull">+0.0°</b></p>
-      <p>Panel <b id="rPanel">+0.0°</b></p>
-      <button type="button" class="tilt" id="bTilt" aria-pressed="false">Tilt with my phone</button>
-      <p class="cap">A drawing of my final year project. Switch the controller off and see what happens.</p>
     </div>
+    <figure class="hmi" aria-label="Interactive drawing of the floating solar stabiliser, laid out like an operator screen">
+      <div class="hmi-bar"><i class="led" aria-hidden="true"></i><span class="ttl">Solar raft operator screen</span></div>
+      <div class="tags">
+        <span class="tag" id="tMode">Mode <b>Stabilize</b></span>
+        <span class="tag ok">PLC cycle <b>10 ms</b></span>
+        <span class="tag ok">Link <b>OPC UA</b></span>
+      </div>
+      <div class="stage" id="stage"><canvas id="sea" role="img" aria-label="A raft rolls on gentle waves. With control on, its solar panel stays close to level."></canvas></div>
+      <canvas class="trend" id="trend" role="img" aria-label="Trend of the last 12 seconds. The raft line swings. The panel line stays near zero while control is on."></canvas>
+      <div class="hmi-foot">
+        <div class="rd"><span>Raft roll</span><b id="rHull">+0.0°</b></div>
+        <div class="rd panel"><span>Panel tilt</span><b id="rPanel">+0.0°</b></div>
+        <div class="seg" role="group" aria-label="Control mode">
+          <button type="button" id="bOff" aria-pressed="false">Off</button>
+          <button type="button" id="bOn" aria-pressed="true">Control on</button>
+        </div>
+      </div>
+      <button type="button" class="tilt" id="bTilt" aria-pressed="false">Tilt with my phone</button>
+      <figcaption class="hmi-note">A drawing of my final year project. Try switching control off.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -156,7 +167,7 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261224e" defer></script>
-<script src="assets/hero.js?v=20261224e" defer></script>
+<script src="assets/site.js?v=20261224f" defer></script>
+<script src="assets/hero.js?v=20261224f" defer></script>
 </body>
 </html>
