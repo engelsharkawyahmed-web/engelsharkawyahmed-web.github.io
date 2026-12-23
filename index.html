@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224a">
+<link rel="stylesheet" href="assets/site.css?v=20261224c">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,17 +44,15 @@
 <section class="hero">
   <div class="wrap">
     <div class="intro">
-      <p class="eyebrow"><span>PLC</span><span>HMI</span><span>Control</span><span>UTM Mechatronics, 2027</span></p>
-      <h1>I program PLCs and HMIs. My final year project uses a PLC to keep floating solar panels <em>steady</em>.</h1>
+      <h1>I program PLCs and HMIs for industrial machines.</h1>
     </div>
     <div class="about-me">
-      <p class="lede">I'm <b>Ahmed Elsharkawy</b>, a final-year Mechatronics student at Universiti Teknologi Malaysia. I did 13 weeks of <b>PLC and HMI</b> work in an R&amp;D control team in Penang, and I graduate in March 2027.</p>
+      <p class="lede">I'm <b>Ahmed Elsharkawy</b>, a final-year Mechatronics student at Universiti Teknologi Malaysia. I worked for 13 weeks in an R&amp;D control team in Penang. My final year project is a PLC controller that keeps floating solar panels level, tested in simulation.</p>
       <span class="chip"><i class="led" aria-hidden="true"></i>Open to roles from March 2027 · Johor Bahru, Kuala Lumpur, Penang</span>
     </div>
     <div class="cta">
       <a class="btn solid" href="#work">See my projects</a>
       <a class="btn" href="Ahmed_Elsharkawy_CV.pdf" download>Download CV</a>
-      <a class="btn" href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a>
     </div>
 
     <figure class="hmi" aria-label="Interactive illustration of the floating PV stabiliser, drawn like an operator screen">
@@ -74,69 +72,72 @@
         </div>
       </div>
       <button type="button" class="tilt" id="bTilt" aria-pressed="false">Tilt with my phone</button>
-      <figcaption class="hmi-note">An illustration of the idea, drawn like an operator screen. Measured results are below.</figcaption>
+      <figcaption class="hmi-note">An illustration of my final year project. Turn the control off to see what the PLC does.</figcaption>
     </figure>
   </div>
 </section>
 
-<section class="readouts" aria-label="Key results">
+<section class="work" id="work">
   <div class="wrap">
-    <div class="ro"><span class="lbl">Panel tilt</span><span class="val"><span data-count="75">75</span><small>% less</small></span><p>Simulated, with a real soft PLC in the loop</p></div>
-    <div class="ro"><span class="lbl">Drive energy</span><span class="val"><span data-count="49">49</span><small>% less</small></span><p>Saved by switching modes with the sea state</p></div>
-    <div class="ro"><span class="lbl">Industry</span><span class="val"><span data-count="13">13</span><small>weeks</small></span><p>PLC and HMI work in an R&amp;D control team</p></div>
-    <div class="ro"><span class="lbl">Capstone</span><span class="val" style="font-size:clamp(22px,2.4vw,30px)">Theme Award</span><p>Hydro-Scout flood robot, as team lead</p></div>
+    <div class="head2">
+      <h2>A PLC that keeps floating solar panels level</h2>
+      <p>Waves tilt floating solar panels. For my final year project I programmed a two-axis controller in CODESYS to hold the panel level. I tested it on a soft PLC connected to a Simulink model of the waves, the raft and the drives.</p>
+    </div>
+    <a class="shot" href="fyp.html"><img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 1200px) 100vw, 1150px" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the solar raft"></a>
+    <dl class="nums three">
+      <div><dt>Lower panel tilt (RMS), with the soft PLC in the loop</dt><dd>75%</dd></div>
+      <div><dt>Lower drive energy with operating modes, compared with always stabilising</dt><dd>49%</dd></div>
+      <div><dt>Monte Carlo cases stayed stable with ±30% parameter changes</dt><dd>100 of 100</dd></div>
+    </dl>
+    <div class="links"><a class="btn solid" href="fyp.html">Read the case study</a><a class="btn dark" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo video</a></div>
+    <p class="fine">These are simulation results. The next step is a hardware test of the same PLC program.</p>
   </div>
 </section>
 
-<section class="sec" id="more">
+<section class="work navy">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><svg class="rung" width="200" height="24" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k">01 · About me</p><h2>A control engineer in training, interested in clean energy.</h2></div>
-      
-    </div>
-    <div class="ab">
-      <figure class="pic rv"><img src="img/w/me-800.webp" srcset="img/w/me-800.webp 700w" sizes="(max-width: 900px) 240px, 300px" width="700" height="700" loading="lazy" decoding="async" alt="Portrait of Ahmed Elsharkawy in a grey blazer and tie"></figure>
-      <div class="rv">
-        <p class="lead">I'm a final-year Electrical Engineering (Mechatronics) student at Universiti Teknologi Malaysia. Control and PLC automation is my strongest area.</p>
-        <p>I spent 13 weeks programming PLCs and HMIs for factory machines in Penang. My final year project applies the same tools to floating solar, and I want to keep working on automation for energy and manufacturing.</p>
-        <div class="cta" style="margin-top:24px"><a class="btn ink" href="about.html">About me</a><a class="btn dark" href="experience.html">Experience and skills</a><a class="btn dark" href="volunteering.html">Volunteering</a></div>
+    <div class="duo hydro">
+      <a class="shot" href="hydro.html"><img src="img/w/hydro-pool-1400.webp" srcset="img/w/hydro-pool-800.webp 800w, img/w/hydro-pool-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 560px" loading="lazy" decoding="async" alt="The Hydro-Scout team at the edge of a pool with the robot and its controller"></a>
+      <div class="say">
+        <h2>A flood robot built for RM 383.56</h2>
+        <p class="big">Rescuers cannot see the bottom or the current in floodwater. Hydro-Scout goes in first and measures the water depth and current.</p>
+        <p>I proposed the idea and led a team of four. We tested the robot in a lab tank, a pool and a lake. The project won the Theme Award for Control and Mechatronics Engineering.</p>
+        <a class="btn solid" href="hydro.html">Drive the robot</a>
       </div>
+    </div>
+    <p class="also"><b>Also:</b> a greenhouse irrigation PLC program in CODESYS. It reads soil moisture, runs the pump on timers and protects it with interlocks. <a href="projects.html">See all projects</a></p>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <div class="duo hydro">
+      <div class="say">
+        <h2>13 weeks in an R&amp;D control team</h2>
+        <p class="big">I worked on PLC programs and HMI screens for factory machines at ABW Technologies in Penang, from July to October 2026.</p>
+        <a class="btn ink" href="experience.html">See my experience</a>
+      </div>
+      <a class="shot" href="experience.html"><img src="img/w/abw-group-1400.webp" srcset="img/w/abw-group-800.webp 800w, img/w/abw-group-1400.webp 1000w" sizes="(max-width: 960px) 100vw, 560px" width="1000" height="1000" loading="lazy" decoding="async" alt="The R&amp;D team at ABW Technologies"></a>
     </div>
   </div>
 </section>
-<section class="sec" id="work">
+
+<section class="work me">
   <div class="wrap">
-    <div class="sec-head rv">
-      <div><svg class="rung" width="200" height="24" viewBox="0 0 200 24" aria-hidden="true"><path class="wire" d="M1 12h60M76 12h86M178 12h21"/><path class="flow" pathLength="100" d="M1 12h60M76 12h86M178 12h21"/><path class="rail" d="M1 3v18M199 3v18"/><path class="ct" d="M64 4v16M72 4v16"/><path class="coil" d="M166 5a7.5 7.5 0 0 0 0 14M174 5a7.5 7.5 0 0 1 0 14"/><circle class="dot" cx="170" cy="12" r="3"/></svg><p class="k">02 · Projects</p><h2>What I built, and what the tests showed.</h2></div>
-      <p>Each project page covers the problem, what I built, the results and the tools I used.</p>
-    </div>
-    <article class="feat rv">
-      <div class="media">
-        <img src="img/w/fyp2-control-room-1400.webp" srcset="img/w/fyp2-control-room-800.webp 800w, img/w/fyp2-control-room-1400.webp 1400w" sizes="(max-width: 960px) 100vw, 55vw" width="1400" height="788" loading="lazy" decoding="async" alt="Control room screen with the CODESYS operator HMI next to a live 3-D view of the digital twin">
-        <span class="badge"><i class="led" aria-hidden="true"></i>Live soft PLC</span>
-      </div>
-      <div class="body">
-        <p class="status"><i class="led" aria-hidden="true"></i>Final year project · Submission pending</p>
-        <h3>A PLC that keeps floating solar panels level</h3>
-        <p class="sum">I connected a Simulink digital twin of the waves, the raft, the drives and the sensor to a CODESYS soft PLC over secure OPC UA. That let me commission and test the controller before building any hardware.</p>
-        <dl class="res">
-          <div><dt>Panel tilt</dt><dd class="v">−75%</dd><dd class="n">RMS, real PLC in the loop</dd></div>
-          <div><dt>Drive energy</dt><dd class="v">−49%</dd><dd class="n">Operating modes vs always on</dd></div>
-          <div><dt>Storm hold</dt><dd class="v">0.11°</dd><dd class="n">Instead of 16.94° in STOW mode</dd></div>
-          <div><dt>Robustness</dt><dd class="v">100/100</dd><dd class="n">Monte Carlo cases stayed stable</dd></div>
+    <div class="duo about2">
+      <img src="img/w/me-800.webp" width="700" height="700" loading="lazy" decoding="async" alt="Portrait of Ahmed Elsharkawy in a grey blazer and tie">
+      <div class="say">
+        <h2>What I work with</h2>
+        <dl class="kit">
+          <div><dt>PLC</dt><dd>CODESYS, Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text</dd></div>
+          <div><dt>HMI</dt><dd>InoTouchPad, NB-Designer, CODESYS WebVisu</dd></div>
+          <div><dt>Motion</dt><dd>Servo and stepper setup, homing, pneumatics, sensors</dd></div>
+          <div><dt>Networks</dt><dd>OPC UA, Modbus TCP, UDP</dd></div>
+          <div><dt>Modelling</dt><dd>MATLAB/Simulink, PID tuning, digital twins, Python</dd></div>
         </dl>
-        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224a#logo-mathworks"/></svg>Simulink</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224a#logo-python"/></svg>Python</span></div>
-        <div class="links">
-          <a class="btn ink" href="fyp.html">Read the case study</a>
-          <a class="btn dark" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo</a>
-        </div>
-        <p class="honest">All results come from simulation and a soft PLC. No hardware was built.</p>
+        <p>I speak Arabic and English. At UTM I led the lighting, sound and live show operations for Arabic Culture Day, and the social committee of the Egyptian student society.</p>
+        <div class="links"><a class="btn ink" href="about.html">About me</a><a class="btn dark" href="volunteering.html">Leadership and events</a></div>
       </div>
-    </article>
-    <div class="grid3">
-      <a class="pc ph rv" href="hydro.html"><span class="th"><img src="img/w/hydro-team-1400.webp" srcset="img/w/hydro-team-800.webp 800w, img/w/hydro-team-1400.webp 1300w" sizes="(max-width: 760px) 100vw, 33vw" width="1300" height="975" loading="lazy" decoding="async" alt="The Hydro-Scout team holding the robot at the UTM capstone showcase"></span><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>A remote-operated robot that measures floodwater depth and current. Designed for Bomba Malaysia's flood rescue teams, built for RM 383.56 and tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
-      <a class="pc ph rv" href="experience.html"><span class="th"><img src="img/w/abw-group-1400.webp" srcset="img/w/abw-group-800.webp 800w, img/w/abw-group-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 33vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Ahmed with the R&amp;D team at ABW Technologies"></span><span class="k">Industrial training · 2026</span><h3>PLC and HMI for factory machines</h3><span class="m">13 weeks</span><p>The PLC program and an 8-screen HMI for an inline PCB test machine, in the R&amp;D control team at ABW Technologies, Penang.</p><span class="go">See the experience →</span></a>
-      <a class="pc ph rv" href="projects.html"><span class="th"><img src="img/w/hydro-robot-1400.webp" srcset="img/w/hydro-robot-800.webp 800w, img/w/hydro-robot-1400.webp 810w" sizes="(max-width: 760px) 100vw, 33vw" width="810" height="1080" loading="lazy" decoding="async" alt="The red Hydro-Scout robot and its remote controller"></span><span class="k">More</span><h3>All projects</h3><span class="m">3 projects</span><p>The final year project, the Hydro-Scout capstone and a PLC course project.</p><span class="go">Open projects →</span></a>
     </div>
   </div>
 </section>
@@ -147,7 +148,7 @@
     <div>
       <p class="k-mono" style="color:var(--soft)">Contact</p>
       <h2 style="margin-top:12px">Open to automation and control roles from March 2027.</h2>
-      <p>I'm looking for a full-time job in automation, control or PLC work, on-site or hybrid, in Johor Bahru, Kuala Lumpur or Penang. Mechatronics and renewable energy roles interest me too. Recommendation letters are available on request.</p>
+      <p>I'm looking for a full-time PLC, automation or control job in Johor Bahru, Kuala Lumpur or Penang, on-site or hybrid. Recommendation letters are available on request.</p>
     </div>
     <div class="box">
       <a class="btn solid" data-mail href="#contact"><span>Email me</span><span aria-hidden="true">→</span></a>
@@ -162,7 +163,7 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261224a" defer></script>
-<script src="assets/hero.js?v=20261224a" defer></script>
+<script src="assets/site.js?v=20261224c" defer></script>
+<script src="assets/hero.js?v=20261224c" defer></script>
 </body>
 </html>
