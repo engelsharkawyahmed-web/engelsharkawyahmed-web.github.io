@@ -377,3 +377,9 @@ div.pc:hover{transform:none;box-shadow:none;border-color:var(--rule)}
 }
 /* safety: inline icons never grow past their box */
 svg.ic,svg.lg-ic{max-width:24px;max-height:24px}
+/* 2026-12-24: photo cards */
+.pc.ph{padding-top:0;overflow:hidden}
+.pc .th{display:block;margin:0 -26px 20px;aspect-ratio:16/10;overflow:hidden;background:var(--rule)}
+.pc .th img{display:block;width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.ev{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.ev figure img{width:100%;height:auto;aspect-ratio:1000/867;object-fit:cover;border-radius:var(--r-md)}
