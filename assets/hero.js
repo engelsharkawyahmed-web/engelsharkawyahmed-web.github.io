@@ -6,9 +6,9 @@
   /* simulation: the same calm scene as before, in the new colours */
   var cv=document.getElementById('sea'),ctx=cv.getContext('2d'),W=0,H=0;
   var control=true,amp=1,ampT=1,pa=0,visible=true,tilt=null,tiltS=0;
-  var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),tMode=document.getElementById('tMode');
+  var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),h1=document.getElementById('hl1'),h2=document.getElementById('hl2');
   var bOn=document.getElementById('bOn'),bOff=document.getElementById('bOff'),bTilt=document.getElementById('bTilt');
-  function setCtl(on){control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);tMode.innerHTML='Mode <b>'+(on?'Stabilize':'Manual')+'</b>';tMode.className='tag'+(on?'':' warn');still()}
+  function setCtl(on){control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);still()}
   bOn.onclick=function(){setCtl(true)};bOff.onclick=function(){setCtl(false)};
   function size(){var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',function(){size();still()});
@@ -27,7 +27,7 @@
   };
 
   function roll(t){return amp*(.16*Math.sin(t*1.1)+.07*Math.sin(t*2.3+1)+.03*Math.sin(t*3.7+2))}
-  function surfY(x,t){return amp*(7*Math.sin(x/46+t*1.6)+3.5*Math.sin(x/19-t*2.4))}
+  function surfY(x,t){return amp*(9*Math.sin(x/88+t*1.3)+3.5*Math.sin(x/31-t*2))}
   function draw(t){
     amp+=(ampT-amp)*.05;
     tiltS+=((tilt||0)-tiltS)*(reduce?1:.06);
@@ -37,7 +37,7 @@
     var target=control?th*.25:th;
     pa+=(target-pa)*(reduce?1:.12);
     ctx.clearRect(0,0,W,H);
-    var wl=H*.66,cx=W*.5,hw=Math.min(W*.2,130),hh=Math.max(14,H*.06),post=H*.2,R=W;
+    var wide=W>960,wl=H*(wide?.77:.72),cx=W*(wide?.73:.5),hw=wide?Math.min(W*.13,210):Math.min(W*.26,150),hh=hw*.19,post=hw*.62,R=W*1.2;
     /* how level the panel is: 1 when flat, 0 at about 11 degrees */
     var lvl=1-Math.min(Math.abs(pa)/.2,1);
 
@@ -45,20 +45,24 @@
     var sky=ctx.createLinearGradient(0,0,0,wl);
     sky.addColorStop(0,'#062540');sky.addColorStop(.7,'#154466');sky.addColorStop(1,'#216083');
     ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-    var haze=ctx.createRadialGradient(W*.62,wl,0,W*.62,wl,W*.6);
+    var haze=ctx.createRadialGradient(cx,wl,0,cx,wl,W*.5);
     haze.addColorStop(0,'rgba(240,163,21,.22)');haze.addColorStop(.45,'rgba(218,109,9,.06)');haze.addColorStop(1,'rgba(218,109,9,0)');
     ctx.fillStyle=haze;ctx.fillRect(0,0,W,H);
 
-    /* dotted grid, like an HMI canvas */
-    ctx.fillStyle='rgba(254,246,231,.08)';
-    for(var gx=12;gx<W;gx+=24)for(var gy=12;gy<wl;gy+=24)ctx.fillRect(gx,gy,1.2,1.2);
+    /* the rest of the farm, far away: no controller, so these panels roll with the water */
+    var n=wide?9:5;
+    for(var q=0;q<n;q++){
+      var fx=W*(q+.5)/n+(q%2?18:-14),fs=.1+.035*(q%3),fa=lean+(reduce?.12:roll(t*1.15+q*1.9)*1.25);
+      ctx.save();ctx.translate(fx,wl-3+(reduce?0:Math.sin(t*1.7+q)*1.2));ctx.rotate(fa);ctx.globalAlpha=.5;
+      ctx.fillStyle='#8FB3C6';ctx.fillRect(-hw*fs,-hh*fs,2*hw*fs,hh*fs*1.6);
+      ctx.fillRect(-1,-post*fs-hh*fs,2,post*fs);ctx.fillStyle='#C9D9E3';ctx.fillRect(-hw*fs*1.15,-post*fs-hh*fs-3,2.3*hw*fs,3);
+      ctx.restore();
+    }
 
-    /* level reference with a small label */
+    /* the level line the controller works to */
     var py0=wl-hh*.4-post;
-    ctx.setLineDash([3,5]);ctx.strokeStyle='rgba(240,163,21,.55)';ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(0,py0);ctx.lineTo(W,py0);ctx.stroke();ctx.setLineDash([]);
-    ctx.font='500 10px "JetBrains Mono",monospace';ctx.fillStyle='rgba(240,163,21,.75)';ctx.textAlign='right';
-    ctx.fillText('LEVEL 0°',W-10,py0-6);ctx.textAlign='left';
+    ctx.setLineDash([3,7]);ctx.strokeStyle='rgba(240,163,21,.5)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(cx-hw*1.7,py0);ctx.lineTo(cx+hw*1.7,py0);ctx.stroke();ctx.setLineDash([]);
 
     function water(off,ph,a,fill,crest){
       ctx.save();ctx.translate(cx,wl);ctx.rotate(lean);ctx.beginPath();ctx.moveTo(-R,H);
@@ -114,10 +118,8 @@
     var fg=ctx.createLinearGradient(0,wl,0,H);fg.addColorStop(0,'rgba(21,68,102,.55)');fg.addColorStop(1,'rgba(6,37,64,.96)');
     water(hh*.7,40,.6,fg,'rgba(254,246,231,.14)');
 
-    /* vignette */
-    var vg=ctx.createRadialGradient(cx,H*.5,Math.min(W,H)*.35,cx,H*.5,Math.max(W,H)*.75);
-    vg.addColorStop(0,'rgba(3,18,32,0)');vg.addColorStop(1,'rgba(3,18,32,.45)');
-    ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+    /* the headline is part of the scene: line one rides the raft, line two follows the panel */
+    if(h1&&!reduce){h1.style.transform='translateY('+(bob*.8).toFixed(2)+'px) rotate('+(th*.32).toFixed(4)+'rad)';h2.style.transform='rotate('+(pa*.32).toFixed(4)+'rad)'}
     var deg=function(r){var v=r/D;return(v>=0?'+':'')+v.toFixed(1)+'°'};
     rH.textContent=deg(th);rP.textContent=deg(pa);
   }
