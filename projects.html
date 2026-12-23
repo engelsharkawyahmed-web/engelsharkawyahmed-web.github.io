@@ -21,18 +21,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224h">
+<link rel="stylesheet" href="assets/site.css?v=20261224i">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar" id="bar"></div>
 <header class="nav">
-  <a class="mark" href="index.html">Ahmed Elsharkawy</a>
+  <a class="mark" href="index.html">Ahmed Elsharkawy <small>PLC and HMI</small></a>
   <nav aria-label="Pages" id="menu"><ul>
     <li><a href="projects.html" aria-current="page">Projects</a></li>
     <li><a href="experience.html">Experience</a></li>
-    <li><a href="volunteering.html">Volunteering</a></li>
     <li><a href="about.html">About</a></li>
+    <li><a href="volunteering.html">Volunteering</a></li>
     <li class="m-only"><a href="#contact">Contact</a></li>
   </ul></nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -63,7 +63,7 @@
           <div><dt>Storm hold</dt><dd class="v">0.11°</dd><dd class="n">Instead of 16.94° in STOW mode</dd></div>
           <div><dt>Robustness</dt><dd class="v">100/100</dd><dd class="n">Monte Carlo cases stayed stable</dd></div>
         </dl>
-        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-mathworks"/></svg>Simulink</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-python"/></svg>Python</span></div>
+        <div class="chips"><span>CODESYS</span><span>IEC 61131-3</span><span>OPC UA</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-mathworks"/></svg>Simulink</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-python"/></svg>Python</span></div>
         <div class="links">
           <a class="btn ink" href="fyp.html">Read the case study</a>
           <a class="btn dark" href="https://github.com/engelsharkawyahmed-web/fpv-plc-stabilizer-virtual-commissioning">Code and demo</a>
@@ -72,10 +72,23 @@
       </div>
     </article>
     <div class="grid3">
-      <a class="pc ph rv" href="hydro.html"><span class="th"><img src="img/w/hydro-team-1400.webp" srcset="img/w/hydro-team-800.webp 800w, img/w/hydro-team-1400.webp 1300w" sizes="(max-width: 760px) 100vw, 33vw" width="1300" height="975" loading="lazy" decoding="async" alt="The Hydro-Scout team holding the robot at the UTM capstone showcase"></span><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>A remote-operated robot that measures floodwater depth and current. Designed for Bomba Malaysia's flood rescue teams, built for RM 383.56 and tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
-      <div class="pc rv"><span class="k">Course project</span><h3>Greenhouse irrigation PLC</h3><span class="m">CODESYS</span><p>Ladder logic that reads soil moisture, runs the pump on TON timers and protects it with interlocks. The tag layout is ready for a SCADA link. Tested in simulation.</p></div>
+      <a class="pc ph rv" href="hydro.html"><span class="th"><img src="img/w/hydro-team-1400.webp" srcset="img/w/hydro-team-800.webp 800w, img/w/hydro-team-1400.webp 1300w" sizes="(max-width: 760px) 100vw, 33vw" width="1300" height="975" loading="lazy" decoding="async" alt="The Hydro-Scout team holding the robot at the UTM capstone showcase"></span><span class="k">Capstone · Team lead</span><h3>Hydro-Scout flood robot</h3><span class="m">Theme Award</span><p>A remote-operated robot that measures floodwater depth and current. Designed for Bomba Malaysia's flood rescue teams, and tested in a tank, a pool and a lake.</p><span class="go">Drive the robot →</span></a>
       <a class="pc ph rv" href="experience.html"><span class="th"><img src="img/w/abw-group-1400.webp" srcset="img/w/abw-group-800.webp 800w, img/w/abw-group-1400.webp 1000w" sizes="(max-width: 760px) 100vw, 33vw" width="1000" height="1000" loading="lazy" decoding="async" alt="Ahmed with the R&amp;D team at ABW Technologies"></span><span class="k">Industrial training · 2026</span><h3>PLC and HMI for factory machines</h3><span class="m">13 weeks</span><p>The PLC program and an 8-screen HMI for an inline PCB test machine, in the R&amp;D control team at ABW Technologies, Penang.</p><span class="go">See the experience →</span></a>
     </div>
+    <article class="green rv" id="greenhouse">
+      <div>
+        <span class="k">Course project, tested in simulation</span>
+        <h3>Greenhouse irrigation PLC</h3>
+        <p>Ladder logic in CODESYS that reads soil moisture, runs the pump on TON timers and protects it with interlocks. The tag layout is ready for a SCADA link.</p>
+        <p class="hint" id="ldNote" aria-live="polite">Try it: press "Soil dry" and wait for the timer.</p>
+      </div>
+      <div class="ladder" id="ladder" role="group" aria-label="One ladder rung: soil dry, interlock, on-delay timer, pump">
+        <button type="button" class="ct" id="ldSoil" aria-pressed="false"><i></i><span>Soil dry</span></button>
+        <button type="button" class="ct" id="ldLock" aria-pressed="true"><i></i><span>Interlock OK</span></button>
+        <div class="tm" id="ldTon"><i><b></b><em>TON</em></i><span>3 s timer</span></div>
+        <div class="co" id="ldPump"><i></i><span>Pump</span></div>
+      </div>
+    </article>
   </div>
 </section>
 </main>
@@ -99,6 +112,7 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261224h" defer></script>
+<script src="assets/site.js?v=20261224i" defer></script>
+<script src="assets/pages.js?v=20261224i" defer></script>
 </body>
 </html>

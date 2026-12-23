@@ -19,6 +19,15 @@
       var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+e.target.id?'true':'false')})})},{rootMargin:'-45% 0px -50% 0px'});
       links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
     }
+    /* where you are on a long page */
+    var toc=[].slice.call(document.querySelectorAll('.toc a'));
+    if(toc.length){
+      var to=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)toc.forEach(function(a){
+        var on=a.getAttribute('href')==='#'+e.target.id;
+        if(on){a.setAttribute('aria-current','location');var p=a.parentNode;p.scrollLeft=a.offsetLeft-(p.clientWidth-a.offsetWidth)/2}else a.removeAttribute('aria-current');
+      })})},{rootMargin:'-35% 0px -60% 0px'});
+      toc.forEach(function(a){to.observe(document.querySelector(a.getAttribute('href')))});
+    }
   }else rv.forEach(function(el){el.classList.add('in')});
 
   var clk=document.getElementById('clk');

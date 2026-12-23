@@ -164,10 +164,16 @@
     ctx.font='500 10px "JetBrains Mono",monospace';ctx.fillStyle='rgba(254,246,231,.75)';ctx.fillText('1 m',16+S,PH-8);
     ctx.restore();
   }
+  /* the end of the headline lights up as the water is mapped */
+  var lit=document.getElementById('lit'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function light(){if(lit)lit.style.opacity=(.5+.5*Math.min(1,nSeen/(GW*GH*.42))).toFixed(2)}
   function frame(now){
     if(!running)return;
     var dt=Math.min(.05,(now-last)/1000);last=now;
-    step(dt);reveal();readings(dt);draw();
+    /* with reduced motion nothing moves until the visitor drives */
+    if(reduce&&!userActive())tag.textContent='Tap to drive';
+    else{step(dt);reveal();readings(dt)}
+    light();draw();
     requestAnimationFrame(frame);
   }
   /* input */
@@ -195,7 +201,9 @@
     tgt={x:Math.max(.25,Math.min(WW-.25,x)),y:Math.max(.25,Math.min(WH-.25,y))};userT=performance.now();
   });
   window.addEventListener('resize',function(){size();draw()});
-  reset();size();draw();
+  reset();size();
+  if(reduce)for(var q=0;q<230;q++){step(.05);reveal();readings(.05)}
+  light();draw();
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(e){
       if(e[0].isIntersecting&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}

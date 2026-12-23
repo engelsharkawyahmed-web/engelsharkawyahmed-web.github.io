@@ -21,18 +21,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261224h">
+<link rel="stylesheet" href="assets/site.css?v=20261224i">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="bar" id="bar"></div>
 <header class="nav">
-  <a class="mark" href="index.html">Ahmed Elsharkawy</a>
+  <a class="mark" href="index.html">Ahmed Elsharkawy <small>PLC and HMI</small></a>
   <nav aria-label="Pages" id="menu"><ul>
     <li><a href="projects.html">Projects</a></li>
     <li><a href="experience.html" aria-current="page">Experience</a></li>
-    <li><a href="volunteering.html">Volunteering</a></li>
     <li><a href="about.html">About</a></li>
+    <li><a href="volunteering.html">Volunteering</a></li>
     <li class="m-only"><a href="#contact">Contact</a></li>
   </ul></nav>
   <button class="menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -44,6 +44,15 @@
     <p class="status"><i class="led" aria-hidden="true"></i>Experience</p>
     <h1>Experience and education.</h1>
     <p class="sum">Thirteen weeks of PLC and HMI work at ABW Technologies, and my degree at UTM.</p>
+    <div class="axis" id="axis" style="--at:1">
+      <div class="rail" role="group" aria-label="Timeline. Pick a stop."><i class="carr" aria-hidden="true"></i>
+        <button type="button" data-t="Hydro-Scout flood robot" data-d="January 2026. I led a team of four, and we won the Theme Award." data-h="hydro.html" data-l="See the robot" aria-pressed="false">Hydro-Scout</button>
+        <button type="button" data-t="ABW Technologies, Penang" data-d="July to October 2026. 13 weeks of PLC and HMI work in the R&amp;D control team." data-h="#abw" data-l="See what I did" aria-pressed="true">Internship</button>
+        <button type="button" data-t="Final year project" data-d="2026, submission pending. A PLC that keeps floating solar panels level, tested in simulation." data-h="fyp.html" data-l="Read the case study" aria-pressed="false">Final project</button>
+        <button type="button" data-t="Graduation, UTM" data-d="Expected March 2027. Bachelor of Electrical Engineering, Mechatronics. I'm looking for a full-time automation role from here." data-h="#contact" data-l="Get in touch" aria-pressed="false">Graduation</button>
+      </div>
+      <div class="stop" aria-live="polite"><b>ABW Technologies, Penang</b><p>July to October 2026. 13 weeks of PLC and HMI work in the R&amp;D control team.</p><a href="#abw">See what I did</a></div>
+    </div>
   </div>
 </header>
 <section class="sec" id="where">
@@ -58,10 +67,10 @@
         <h3>Industrial trainee, Control Systems (R&amp;D)</h3>
         <p class="org">ABW Technologies Sdn. Bhd., Penang</p>
         <ul>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#plc"/></svg></span>Developed the PLC program and an 8-screen operator HMI for an automated inline PCB test machine (Inovance).</li>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#motion"/></svg></span>Set up servo and stepper motion, pneumatics and sensors, with fault handling and operator-readable alarms.</li>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#network"/></svg></span>Configured Modbus TCP communication between the PLC and a vision PC.</li>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#doc"/></svg></span>Debugged the PLC and built the HMI for a ten-stage heating machine (Omron), and wrote its operating and maintenance manuals.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#plc"/></svg></span>Developed the PLC program and an 8-screen operator HMI for an automated inline PCB test machine (Inovance).</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#motion"/></svg></span>Set up servo and stepper motion, pneumatics and sensors, with fault handling and operator-readable alarms.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#network"/></svg></span>Configured Modbus TCP communication between the PLC and a vision PC.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#doc"/></svg></span>Debugged the PLC and built the HMI for a ten-stage heating machine (Omron), and wrote its operating and maintenance manuals.</li>
         </ul>
         <p class="note">Reference and recommendation letters are available on request.</p>
       </article>
@@ -70,9 +79,9 @@
         <h3>Bachelor of Electrical Engineering, Mechatronics</h3>
         <p class="org">Universiti Teknologi Malaysia, Johor</p>
         <ul>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#control"/></svg></span>Control systems, PLC automation and embedded systems.</li>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#robot"/></svg></span>Mechatronics design, power electronics and robotics.</li>
-          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#solar"/></svg></span>Final year project on PLC control of floating solar panels.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#control"/></svg></span>Control systems, PLC automation and embedded systems.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#robot"/></svg></span>Mechatronics design, power electronics and robotics.</li>
+          <li class="li-i"><span class="li-ic" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#solar"/></svg></span>Final year project on PLC control of floating solar panels.</li>
         </ul>
       </article>
     </div>
@@ -90,15 +99,16 @@
       
     </div>
     <div class="skg">
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#plc"/></svg></span><h3>PLC and HMI</h3><p class="items">CODESYS (IEC 61131-3), Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text, state machines, WebVisu, InoTouchPad, NB-Designer</p><p class="used"><a href="fyp.html">FYP</a><a href="#abw">ABW</a><a href="projects.html">Greenhouse</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#control"/></svg></span><h3>Control and modelling</h3><p class="items">PI and PID design and tuning, loop and delay margins, MATLAB/Simulink, digital twin, virtual commissioning</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-mathworks"/></svg>MATLAB/Simulink</span></p><p class="used"><a href="fyp.html">FYP</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#network"/></svg></span><h3>Communication</h3><p class="items">OPC UA (Basic256Sha256), Modbus TCP, UDP, Ethernet, SCADA basics</p><p class="used"><a href="fyp.html">FYP</a><a href="#abw">ABW</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#motion"/></svg></span><h3>Motion and hardware</h3><p class="items">Servo and stepper setup, homing, pneumatics, sensor integration, ESP32, CAD, waterproofing</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-espressif"/></svg>ESP32</span></p><p class="used"><a href="#abw">ABW</a><a href="hydro.html">Hydro-Scout</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#code"/></svg></span><h3>Software and analysis</h3><p class="items">Python (test automation, data analysis), Monte Carlo and sensitivity studies, Git and GitHub, C</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-python"/></svg>Python</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-git"/></svg>Git</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224h#logo-github"/></svg>GitHub</span></p><p class="used"><a href="fyp.html">FYP</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#solar"/></svg></span><h3>Renewable energy</h3><p class="items">Floating PV systems, solar PV system design</p><p class="used"><a href="fyp.html">FYP</a><a href="about.html">PV training</a></p></div>
-      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224h#doc"/></svg></span><h3>Working practice</h3><p class="items">Technical documentation, operating manuals, fault diagnosis, report writing</p><p class="used"><a href="#abw">ABW</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#plc"/></svg></span><h3>PLC and HMI</h3><p class="items">CODESYS (IEC 61131-3), Inovance AutoShop, Omron CX-Programmer, ladder logic, structured text, state machines, WebVisu, InoTouchPad, NB-Designer</p><p class="used"><a href="fyp.html">FYP</a><a href="#abw">ABW</a><a href="projects.html">Greenhouse</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#control"/></svg></span><h3>Control and modelling</h3><p class="items">PI and PID design and tuning, loop and delay margins, MATLAB/Simulink, digital twin, virtual commissioning</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-mathworks"/></svg>MATLAB/Simulink</span></p><p class="used"><a href="fyp.html">FYP</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#network"/></svg></span><h3>Communication</h3><p class="items">OPC UA (Basic256Sha256), Modbus TCP, UDP, Ethernet, SCADA basics</p><p class="used"><a href="fyp.html">FYP</a><a href="#abw">ABW</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#motion"/></svg></span><h3>Motion and hardware</h3><p class="items">Servo and stepper setup, homing, pneumatics, sensor integration, ESP32, CAD, waterproofing</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-espressif"/></svg>ESP32</span></p><p class="used"><a href="#abw">ABW</a><a href="hydro.html">Hydro-Scout</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#code"/></svg></span><h3>Software and analysis</h3><p class="items">Python (test automation, data analysis), Monte Carlo and sensitivity studies, Git and GitHub, C</p><p class="logos"><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-python"/></svg>Python</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-git"/></svg>Git</span><span class="lg-chip"><svg class="lg-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg?v=20261224i#logo-github"/></svg>GitHub</span></p><p class="used"><a href="fyp.html">FYP</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#solar"/></svg></span><h3>Renewable energy</h3><p class="items">Floating PV systems, solar PV system design</p><p class="used"><a href="fyp.html">FYP</a><a href="about.html">PV training</a></p></div>
+      <div class="skc rv"><span class="ib" aria-hidden="true"><svg class="ic" width="22" height="22" viewBox="0 0 24 24"><use href="assets/icons.svg?v=20261224i#doc"/></svg></span><h3>Working practice</h3><p class="items">Technical documentation, operating manuals, fault diagnosis, report writing</p><p class="used"><a href="#abw">ABW</a></p></div>
     </div>
     <p class="langs" style="margin-top:20px;color:var(--mute)">Languages: Arabic (native), English (professional working proficiency).</p>
+    <div class="next rv"><p>Next: the student teams I led at UTM.</p><a class="btn solid" href="volunteering.html">Leadership and volunteering</a></div>
   </div>
 </section>
 </main>
@@ -122,6 +132,7 @@
   <span>Ahmed Elsayed Elsharkawy · Updated December 2026</span>
   <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/ahmedelsayedelsharkawy/">LinkedIn</a><a href="https://github.com/engelsharkawyahmed-web">GitHub</a><a href="Ahmed_Elsharkawy_CV.pdf" download>CV (PDF)</a></nav>
 </div></footer>
-<script src="assets/site.js?v=20261224h" defer></script>
+<script src="assets/site.js?v=20261224i" defer></script>
+<script src="assets/pages.js?v=20261224i" defer></script>
 </body>
 </html>

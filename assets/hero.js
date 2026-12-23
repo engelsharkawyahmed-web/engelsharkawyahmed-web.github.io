@@ -9,18 +9,32 @@
   var rH=document.getElementById('rHull'),rP=document.getElementById('rPanel'),tMode=document.getElementById('tMode'),h1=document.getElementById('hl1'),h2=document.getElementById('hl2');
   var bOn=document.getElementById('bOn'),bOff=document.getElementById('bOff'),bTilt=document.getElementById('bTilt');
   function setCtl(on){if(on!==control)before=control;control=on;bOn.setAttribute('aria-pressed',on);bOff.setAttribute('aria-pressed',!on);tMode.innerHTML='Mode <b>'+(on?'Stabilize':'Manual')+'</b>';tMode.className='tag'+(on?'':' warn');still()}
-  bOn.onclick=function(){setCtl(true)};bOff.onclick=function(){setCtl(false)};
+  if(bOn){bOn.onclick=function(){setCtl(true)};bOff.onclick=function(){setCtl(false)}}
+
+  /* case study: the visitor sets the sea, and the PLC picks its mode a moment later */
+  var seas=document.getElementById('seas'),note=document.getElementById('seaNote'),timer=0;
+  var SEA={calm:[.3,'Eco hold',false,'Calm sea: the PLC goes to ECO HOLD and saves drive energy.'],normal:[1,'Stabilize',true,'Normal sea: the PLC stabilizes and holds the panel close to level.'],storm:[1.75,'Stow',false,'Storm: the PLC parks the panel in STOW.']};
+  if(seas)seas.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;var s=SEA[b.dataset.sea];
+    seas.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    ampT=s[0];if(reduce)amp=ampT;
+    clearTimeout(timer);timer=setTimeout(function(){
+      if(s[2]!==control)before=control;control=s[2];
+      tMode.innerHTML='Mode <b>'+s[1]+'</b>';tMode.className='tag'+(b.dataset.sea==='storm'?' warn':'');note.textContent=s[3];still();
+    },reduce?0:1200);
+    still();
+  });
   function size(){var r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
     r=tc.getBoundingClientRect();TW=r.width;TH=r.height;tc.width=Math.round(TW*dpr);tc.height=Math.round(TH*dpr);tx.setTransform(dpr,0,0,dpr,0,0)}
   size();addEventListener('resize',function(){size();still()});
-  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();ampT=.5+1.1*((e.clientX-r.left)/r.width)});
-  cv.addEventListener('pointerleave',function(){ampT=1});
-  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv.closest('section'));
+  if(!seas)cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();ampT=.5+1.1*((e.clientX-r.left)/r.width)});
+  if(!seas)cv.addEventListener('pointerleave',function(){ampT=1});
+  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(cv.closest('.op'));
 
   /* optional phone tilt: the water leans with the phone, at most 15 degrees, smoothed */
-  if(window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches)bTilt.classList.add('show');
+  if(bTilt&&window.DeviceOrientationEvent&&matchMedia('(pointer: coarse)').matches)bTilt.classList.add('show');
   function onOri(e){var a=(screen.orientation&&screen.orientation.angle)||window.orientation||0,v=a===90?e.beta:(a===-90||a===270)?-e.beta:e.gamma;if(v!=null){tilt=Math.max(-15,Math.min(15,v))*D;still()}}
-  bTilt.onclick=function(){
+  if(bTilt)bTilt.onclick=function(){
     if(bTilt.getAttribute('aria-pressed')==='true'){removeEventListener('deviceorientation',onOri);tilt=null;bTilt.setAttribute('aria-pressed','false');bTilt.textContent='Tilt with my phone';still();return}
     var go=function(){addEventListener('deviceorientation',onOri);bTilt.setAttribute('aria-pressed','true');bTilt.textContent='Stop phone tilt'};
     var DOE=window.DeviceOrientationEvent;
@@ -36,7 +50,7 @@
     var th=lean+roll(t)*(tilt===null?1:.5);
     /* with control on, keep 25% of the hull roll: the simulated 75% reduction */
     var target=control?th*.25:th;
-    if(!hist.length)pa=target;
+    if(!hist.length||t-hist[hist.length-1][0]>.5)pa=target;
     pa+=(target-pa)*(reduce?1:.12);
     ctx.clearRect(0,0,W,H);
     var wl=H*.66,cx=W*.5,hw=Math.min(W*.22,140),hh=Math.max(14,H*.07),post=H*.23,R=W;
